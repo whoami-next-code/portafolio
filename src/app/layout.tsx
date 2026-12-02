@@ -1,10 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Syne } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { siteConfig } from "@/data/site";
 import { buildJsonLd } from "@/lib/json-ld";
 import { seo } from "@/lib/seo";
 import { CANONICAL_SITE_URL, getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
+import "@/styles/studio.css";
+import "@/styles/studio-layout.css";
+import { Header } from "@/components/studio/Header";
+import { Footer } from "@/components/studio/Footer";
 
 const GTM_ID = "GTM-K4V97M7B";
 
@@ -14,9 +18,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const syne = Syne({
+const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-syne",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -65,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#10141c",
+  themeColor: "#f5f3ee",
   width: "device-width",
   initialScale: 1,
 };
@@ -78,7 +82,7 @@ export default function RootLayout({
   const jsonLd = buildJsonLd();
 
   return (
-    <html lang="es" className={`${inter.variable} ${syne.variable} bg-[#10141c]`}>
+    <html lang="es" className={`${inter.variable} ${manrope.variable}`}>
       <head>
         <script
           async
@@ -91,7 +95,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#10141c] font-sans text-[#e9eef6] antialiased">
+      <body className="studio min-h-screen antialiased">
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
@@ -105,7 +109,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {children}
+        <a className="st-skip" href="#main-content">Saltar al contenido</a>
+        <Header />
+        <main id="main-content">{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -1,33 +1,4 @@
 import { ImageResponse } from "next/og";
-
-export const size = {
-  width: 32,
-  height: 32,
-};
-
-export const contentType = "image/png";
-
-export default function Icon() {
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          background: "#10141c",
-          color: "#e9eef6",
-          fontSize: 15,
-          fontWeight: 700,
-          letterSpacing: -0.6,
-          lineHeight: 1,
-        }}
-      >
-        LF
-      </div>
-    ),
-    { ...size },
-  );
-}
+export const size={width:32,height:32};
+export const contentType="image/png";
+export default function Icon(){return new ImageResponse(<div style={{display:"flex",width:"100%",height:"100%",alignItems:"center",justifyContent:"center",background:"#20201f",color:"#f5f3ee",fontSize:23,fontWeight:700}}>W.</div>,size)}
