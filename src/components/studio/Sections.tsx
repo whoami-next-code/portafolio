@@ -1,0 +1,27 @@
+import Image from "next/image";
+import Link from "next/link";
+import { projects,type Project } from "@/data/projects";
+import { studio,services,process } from "@/data/studio";
+import { Arrow,ButtonLink,Eyebrow,TextLink } from "./ui";
+
+export function Hero(){return <section className="st-hero st-wrap">
+  <div className="st-hero-content st-stack"><Eyebrow>WhoAmI / Technology Studio</Eyebrow>
+    <h1 className="st-display">Construimos tecnología que impulsa negocios<span className="st-accent">.</span></h1>
+    <p className="st-copy">{studio.description}</p><div className="st-actions"><ButtonLink href="/contacto">Hablemos de tu proyecto</ButtonLink><TextLink href="/proyectos">Explorar proyectos</TextLink></div>
+  </div><div className="st-hero-art"><Image src="/brand/architecture.svg" alt="Composición abstracta de planos y estructuras conectadas" width={840} height={900} priority sizes="(max-width: 767px) 90vw, 42vw" /><div className="st-art-caption"><span>FIG. 01 / DIGITAL ARCHITECTURE</span><span>W—01</span></div></div>
+  <div className="st-hero-index st-rule"><span>ESTRATEGIA / DISEÑO / DESARROLLO</span><span>01 — 09</span></div>
+</section>}
+export function Manifesto(){return <section className="st-section st-sand"><div className="st-wrap st-grid"><Eyebrow>01 / Filosofía</Eyebrow><div className="st-stack"><h2 className="st-heading">La tecnología debe resolver problemas reales.</h2><p className="st-copy">No desarrollamos software por desarrollar. Analizamos necesidades, entendemos procesos y construimos herramientas digitales que aportan valor a las empresas.</p></div></div></section>}
+export function Services({intro=true}:{intro?:boolean}){return <section className="st-section st-paper"><div className="st-wrap">
+  {intro&&<div className="st-section-head"><div className="st-stack"><Eyebrow>02 / Capacidades</Eyebrow><h2 className="st-heading">Lo que construimos.</h2></div><p className="st-copy">De una presencia digital a sistemas que conectan las operaciones de tu negocio.</p></div>}
+  <div className="st-service-list">{services.map((s,i)=><Link className="st-service" key={s.id} href={"/servicios/"+s.id}><span className="st-label st-accent">0{i+1}</span><div><h3>{s.title}</h3><p>{s.description}</p></div><span className="st-service-tags">{s.capabilities.join(" · ")}</span><Arrow/></Link>)}</div>
+</div></section>}
+export function ProjectCard({project,index}:{project:Project;index:number}){return <article className="st-project">
+  <Link href={"/proyectos/"+project.id} className="st-project-image" aria-label={"Ver caso de "+project.title}><Image src={project.image} alt={"Captura del proyecto "+project.title} fill sizes="(max-width: 767px) 90vw, 45vw" style={{objectFit:"cover",objectPosition:"top"}}/></Link>
+  <div className="st-project-meta"><span className="st-label">0{index+1} / {project.kind}</span><Link href={"/proyectos/"+project.id} aria-label={"Caso de "+project.title}><Arrow/></Link></div><h3><Link href={"/proyectos/"+project.id}>{project.title}</Link></h3><p className="st-copy">{project.description}</p>
+</article>}
+export function Projects({all=false}:{all?:boolean}){const list=all?projects:projects.filter(p=>p.featured).slice(0,4);return <section className="st-section st-dark"><div className="st-wrap"><div className="st-section-head"><div className="st-stack"><Eyebrow>03 / Experiencia de desarrollo</Eyebrow><h2 className="st-heading">Soluciones en acción.</h2></div><p className="st-copy">Selección del portafolio de desarrollo existente. Cada caso describe el trabajo documentado, sin atribuir nuevas relaciones comerciales.</p></div>
+  <div className="st-project-grid">{list.map((p,i)=><ProjectCard key={p.id} project={p} index={i}/>)}</div>{!all&&<div className="st-project-action"><ButtonLink href="/proyectos">Ver todos los proyectos</ButtonLink></div>}</div></section>}
+export function Process(){return <section className="st-section"><div className="st-wrap"><div className="st-section-head"><div className="st-stack"><Eyebrow>04 / Metodología</Eyebrow><h2 className="st-heading">De la idea a la implementación.</h2></div><p className="st-copy">Un proceso claro para construir con intención y evolucionar con criterio.</p></div><ol className="st-process">{process.map(([title,description],i)=><li key={title}><span className="st-label st-accent">0{i+1} /</span><h3>{title}</h3><p className="st-copy">{description}</p></li>)}</ol></div></section>}
+export function About(){return <section className="st-section st-sand"><div className="st-wrap st-grid"><div className="st-stack"><Eyebrow>05 / Nosotros</Eyebrow><h2 className="st-heading">Pensamiento tecnológico. Visión de largo plazo.</h2></div><div className="st-stack"><p className="st-copy">WhoAmI es un estudio tecnológico enfocado en entender necesidades, diseñar soluciones personalizadas y construir herramientas digitales con calidad. Creemos en el aprendizaje continuo y en una arquitectura que pueda evolucionar junto al negocio.</p><TextLink href="/nosotros">Conoce nuestra filosofía</TextLink></div></div></section>}
+export function Closing(){return <section className="st-section st-dark"><div className="st-wrap st-stack"><Eyebrow>06 / Construyamos algo</Eyebrow><h2 className="st-heading st-closing">Tu próximo proyecto merece una buena arquitectura.</h2><p className="st-copy">Cuéntanos qué necesitas construir. Analizaremos tu idea y encontraremos la mejor manera de convertirla en una solución digital.</p><div><ButtonLink href="/contacto">Conversemos sobre tu proyecto</ButtonLink></div></div></section>}
