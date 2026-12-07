@@ -1,4 +1,0 @@
-import { PageIntro,TextLink } from "@/components/studio/ui";
-import { pageMetadata } from "@/lib/seo";
-export const metadata=pageMetadata("Uso del sitio","Información sobre el alcance del sitio y sus referencias.","/terminos");
-export default function Page(){return <><PageIntro label="Información del sitio" title="Uso del sitio." description="Presentación de capacidades tecnológicas y experiencia de desarrollo."/><section className="st-wrap st-section st-stack"><p className="st-copy">Los casos de estudio describen el portafolio existente. Los enlaces externos pertenecen a sus respectivos sitios; su disponibilidad puede cambiar. Las propuestas de trabajo, alcance, precios y condiciones se acuerdan de forma independiente.</p><TextLink href="/contacto">Consultar un proyecto</TextLink></section></>}

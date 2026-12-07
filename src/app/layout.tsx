@@ -1,77 +1,32 @@
-import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
-import { siteConfig } from "@/data/site";
-import { buildJsonLd } from "@/lib/json-ld";
-import { seo } from "@/lib/seo";
-import { CANONICAL_SITE_URL, getSiteUrl } from "@/lib/site-url";
+import type { Metadata } from "next";
+import { Gelasio, Lato, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
-import "@/styles/studio.css";
-import "@/styles/studio-layout.css";
-import { Header } from "@/components/studio/Header";
-import { Footer } from "@/components/studio/Footer";
 
-const GTM_ID = "GTM-K4V97M7B";
-
-const inter = Inter({
+const gelasio = Gelasio({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600"],
+  variable: "--font-gelasio",
   display: "swap",
 });
 
-const manrope = Manrope({
+const lato = Lato({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  weight: ["400", "700"],
+  variable: "--font-lato",
   display: "swap",
 });
 
-const siteUrl = getSiteUrl();
-const canonicalUrl = `${CANONICAL_SITE_URL}/`;
+const sourceCode = Source_Code_Pro({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-source-code",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: seo.title,
-    template: `%s | ${seo.brand}`,
-  },
-  description: seo.description,
-  applicationName: seo.brand,
-  creator: seo.brand,
-  publisher: seo.brand,
-  authors: [{ name: siteConfig.name, url: canonicalUrl }],
-  alternates: {
-    canonical: canonicalUrl,
-  },
-  openGraph: {
-    type: "website",
-    locale: "es_PE",
-    url: canonicalUrl,
-    title: seo.title,
-    description: seo.description,
-    siteName: seo.brand,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: seo.title,
-    description: seo.description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
-  },
-  icons: {
-    icon: [{ url: "/icon", type: "image/png", sizes: "32x32" }],
-    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
-  },
-};
-
-export const viewport: Viewport = {
-  themeColor: "#f5f3ee",
-  width: "device-width",
-  initialScale: 1,
+  title: "WhoAmI — Estudio de Tecnología, Software y Experiencias Digitales",
+  description:
+    "Diseñamos y desarrollamos soluciones digitales que conectan marcas, personas y tecnología para crear nuevas oportunidades.",
 };
 
 export default function RootLayout({
@@ -79,40 +34,19 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = buildJsonLd();
-
   return (
-    <html lang="es" className={`${inter.variable} ${manrope.variable}`}>
+    <html
+      lang="es"
+      className={`${gelasio.variable} ${lato.variable} ${sourceCode.variable} scroll-smooth`}
+    >
       <head>
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());",
-          }}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
         />
       </head>
-      <body className="studio min-h-screen antialiased">
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <a className="st-skip" href="#main-content">Saltar al contenido</a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
+      <body className="bg-warm-sand font-body text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+        {children}
       </body>
     </html>
   );

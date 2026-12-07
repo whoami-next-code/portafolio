@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="760" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8F1"/>
+      <stop offset="0.55" stop-color="#F3E7D8"/>
+      <stop offset="1" stop-color="#E4D6C6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 390) rotate(90) scale(280)">
+      <stop stop-color="#6451A4" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#6451A4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="250" y1="180" x2="620" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#E7DEFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#346EF6" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="880" fill="url(#bg)"/>
+  <circle cx="560" cy="360" r="240" fill="url(#glow)"/>
+  <ellipse cx="400" cy="760" rx="180" ry="22" fill="#1F1E24" fill-opacity="0.08"/>
+  <path d="M250 620C250 430 330 250 470 210C610 170 690 300 670 470C650 640 540 760 400 760C300 760 250 700 250 620Z" fill="url(#glass)" stroke="#C9C5CB" stroke-width="1.5"/>
+  <path d="M310 560C330 420 400 300 500 270" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M360 640L430 390L500 560L570 340" stroke="#1F1E24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="590" cy="250" r="18" fill="#346EF6"/>
+  <rect x="148" y="168" width="150" height="92" rx="18" fill="#FFF8F1" fill-opacity="0.72" stroke="#C9C5CB"/>
+  <text x="172" y="206" fill="#6451A4" font-family="ui-monospace, monospace" font-size="14">CORE</text>
+  <text x="172" y="232" fill="#1E1B14" font-family="Georgia, serif" font-size="20">WhoAmI</text>
+</svg>
