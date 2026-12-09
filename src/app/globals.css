@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: var(--font-gelasio), "Times New Roman", serif;
-  --font-headline: var(--font-gelasio), "Times New Roman", serif;
-  --font-title: var(--font-lato), system-ui, sans-serif;
-  --font-body: var(--font-lato), system-ui, sans-serif;
-  --font-label: var(--font-lato), system-ui, sans-serif;
-  --font-mono: var(--font-source-code), ui-monospace, monospace;
+  --font-display: "Gelasio", "Times New Roman", serif;
+  --font-headline: "Gelasio", "Times New Roman", serif;
+  --font-title: "Lato", system-ui, sans-serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-label: "Lato", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
 
   --color-warm-sand: #e9e1d5;
   --color-muted-violet: #6451a4;

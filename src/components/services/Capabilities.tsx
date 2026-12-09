@@ -4,7 +4,10 @@ import { cn } from "@/lib/utils";
 
 export function Capabilities() {
   return (
-    <section className="rounded-2xl bg-light-primary-container p-6 text-light-on-primary-container md:p-12">
+    <section
+      id="capacidades"
+      className="rounded-2xl bg-light-primary-container p-6 text-light-on-primary-container md:p-12"
+    >
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="flex flex-col gap-4 lg:col-span-5">
           <span className="font-mono text-mono-md font-medium text-subtle-silver uppercase">

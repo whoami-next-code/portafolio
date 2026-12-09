@@ -1,27 +1,5 @@
 import type { Metadata } from "next";
-import { Gelasio, Lato, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
-
-const gelasio = Gelasio({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-gelasio",
-  display: "swap",
-});
-
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-lato",
-  display: "swap",
-});
-
-const sourceCode = Source_Code_Pro({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-source-code",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "WhoAmI — Estudio de Tecnología, Software y Experiencias Digitales",
@@ -35,11 +13,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`${gelasio.variable} ${lato.variable} ${sourceCode.variable} scroll-smooth`}
-    >
+    <html lang="es" className="scroll-smooth">
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Gelasio:wght@500;600&family=Lato:wght@400;700&family=Source+Code+Pro:wght@500&display=swap"
+        />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
