@@ -23,10 +23,10 @@ export default function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
         />
       </head>
-      <body className="bg-warm-sand font-body text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+      <body className="bg-warm-beige font-body text-light-on-surface antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
         {children}
       </body>
     </html>

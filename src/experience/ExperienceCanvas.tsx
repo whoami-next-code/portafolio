@@ -1,23 +1,57 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useSyncExternalStore } from "react";
 import {
   experienceCamera,
+  experienceColors,
   experiencePerformance,
+  type QualityTier,
 } from "@/experience/config";
+import { ExperienceFallback } from "@/experience/ExperienceFallback";
 import { ExperienceScene } from "@/experience/ExperienceScene";
 import { useExperienceStore } from "@/experience/store";
 
 function supportsWebGL(): boolean {
+  if (typeof document === "undefined") return true;
   try {
     const canvas = document.createElement("canvas");
     return Boolean(
-      canvas.getContext("webgl2") || canvas.getContext("webgl") || canvas.getContext("experimental-webgl"),
+      canvas.getContext("webgl2") ||
+        canvas.getContext("webgl") ||
+        canvas.getContext("experimental-webgl"),
     );
   } catch {
     return false;
   }
+}
+
+const emptySubscribe = () => () => {};
+let cachedWebGLSupport: boolean | null = null;
+
+function getWebGLSnapshot(): boolean {
+  if (cachedWebGLSupport === null) {
+    cachedWebGLSupport = supportsWebGL();
+  }
+  return cachedWebGLSupport;
+}
+
+function subscribeMedia(query: string) {
+  return (onStoreChange: () => void) => {
+    if (typeof window === "undefined") return () => {};
+    const media = window.matchMedia(query);
+    media.addEventListener("change", onStoreChange);
+    return () => media.removeEventListener("change", onStoreChange);
+  };
+}
+
+function useMediaQuery(query: string): boolean {
+  const subscribe = useMemo(() => subscribeMedia(query), [query]);
+  return useSyncExternalStore(
+    subscribe,
+    () => (typeof window !== "undefined" ? window.matchMedia(query).matches : false),
+    () => false,
+  );
 }
 
 type ExperienceCanvasProps = {
@@ -27,53 +61,54 @@ type ExperienceCanvasProps = {
 export function ExperienceCanvas({ className }: ExperienceCanvasProps) {
   const setReady = useExperienceStore((state) => state.setReady);
   const setReducedMotion = useExperienceStore((state) => state.setReducedMotion);
-  const [webgl, setWebgl] = useState(true);
-  const [mobile, setMobile] = useState(false);
+  const setQualityTier = useExperienceStore((state) => state.setQualityTier);
+  const setSelectedObjectId = useExperienceStore((state) => state.setSelectedObjectId);
+  const cameraMode = useExperienceStore((state) => state.cameraMode);
+
+  const webgl = useSyncExternalStore(emptySubscribe, getWebGLSnapshot, () => true);
+  const mobile = useMediaQuery("(max-width: 1023px)");
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+
+  const qualityTier: QualityTier = reducedMotion
+    ? "low"
+    : mobile
+      ? "balanced"
+      : "high";
 
   useEffect(() => {
-    setWebgl(supportsWebGL());
-    const media = window.matchMedia("(max-width: 1023px)");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setMobile(media.matches);
-      setReducedMotion(reduced.matches);
-    };
-    sync();
-    media.addEventListener("change", sync);
-    reduced.addEventListener("change", sync);
-    return () => {
-      media.removeEventListener("change", sync);
-      reduced.removeEventListener("change", sync);
-    };
-  }, [setReducedMotion]);
+    setReducedMotion(reducedMotion);
+    setQualityTier(qualityTier);
+  }, [reducedMotion, qualityTier, setReducedMotion, setQualityTier]);
 
   const dpr = useMemo(
-    () => (mobile ? experiencePerformance.dprMobile : experiencePerformance.dprDesktop),
-    [mobile],
+    () =>
+      qualityTier === "low" || mobile
+        ? experiencePerformance.dprMobile
+        : experiencePerformance.dprDesktop,
+    [mobile, qualityTier],
   );
 
   if (!webgl) {
     return (
-      <div
-        className={className}
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse at 60% 40%, rgba(100,81,164,0.08), transparent 55%), linear-gradient(160deg, #F5EDE1 0%, #E9E1D5 55%, #DDD4C6 100%)",
-        }}
-      />
+      <div className={className}>
+        <ExperienceFallback label="Vista arquitectónica 2D" />
+      </div>
     );
   }
 
   return (
-    <div className={className} aria-hidden="true">
+    <div className={className}>
       <Canvas
-        className="!h-full !w-full touch-none"
-        shadows
+        className={
+          cameraMode === "explore"
+            ? "!h-full !w-full touch-none"
+            : "!h-full !w-full touch-pan-y"
+        }
+        shadows={qualityTier !== "low"}
         dpr={[...dpr]}
         camera={{
-          position: [...experienceCamera.position],
-          fov: experienceCamera.fov,
+          position: mobile ? [4.2, 2.7, 6.4] : [...experienceCamera.position],
+          fov: mobile ? 40 : experienceCamera.fov,
           near: experienceCamera.near,
           far: experienceCamera.far,
         }}
@@ -83,8 +118,9 @@ export function ExperienceCanvas({ className }: ExperienceCanvasProps) {
           powerPreference: "high-performance",
           stencil: false,
         }}
+        onPointerMissed={() => setSelectedObjectId(null)}
         onCreated={({ gl, camera }) => {
-          gl.setClearColor("#EFE7DB", 1);
+          gl.setClearColor(experienceColors.warmBeige, 1);
           gl.toneMappingExposure = 1.05;
           camera.lookAt(...experienceCamera.lookAt);
           setReady(true);

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/navigation/Logo";
+import { ExperienceHud } from "@/components/studio/ExperienceHud";
 import { Experience } from "@/experience/Experience";
 import { navLinks, projects } from "@/lib/content";
 import { focusRing } from "@/lib/styles";
@@ -37,22 +38,7 @@ export function StudioFrame() {
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[28px] border border-white/70 bg-light-surface shadow-[0_30px_80px_rgba(40,36,28,0.14)]">
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 z-0 hidden w-[58%] lg:block"
-        aria-hidden="true"
-      >
-        <Experience className="h-full w-full" />
-      </div>
-      <div
-        className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[58%] bg-gradient-to-r from-light-surface via-light-surface/35 to-transparent lg:block"
-        style={{
-          maskImage: "linear-gradient(to right, black 0%, transparent 42%)",
-          WebkitMaskImage: "linear-gradient(to right, black 0%, transparent 42%)",
-        }}
-        aria-hidden="true"
-      />
-
+    <section className="relative overflow-hidden rounded-[28px] border border-white/75 bg-ivory/95 shadow-[0_30px_80px_rgba(32,32,39,0.14)] backdrop-blur-md">
       <header className="relative z-30 flex items-center justify-between gap-3 px-4 pt-4 md:px-6">
         <a href="#inicio" className={cn("flex items-center gap-2.5 text-light-on-surface", focusRing)}>
           <Logo />
@@ -130,13 +116,30 @@ export function StudioFrame() {
         </div>
       ) : null}
 
-      <div
-        id="inicio"
-        className="relative z-20 flex min-h-[460px] items-center gap-6 px-4 py-10 md:min-h-[520px] md:px-7"
-      >
+      <div className="relative flex flex-col lg:block">
+        {/* Single Responsive 3D Stage (flow on mobile/tablet, right hero stage on desktop) */}
+        <div className="order-2 mx-4 mb-4 h-[280px] overflow-hidden rounded-2xl border border-white/80 bg-warm-beige shadow-inner sm:h-[340px] lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:order-none lg:m-0 lg:h-full lg:w-[64%] lg:rounded-none lg:border-0 lg:shadow-none">
+          <div className="relative h-full w-full">
+            <Experience className="h-full w-full" />
+            <ExperienceHud />
+          </div>
+        </div>
+        <div
+          className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[64%] bg-gradient-to-r from-ivory via-ivory/45 to-transparent lg:block"
+          style={{
+            maskImage: "linear-gradient(to right, black 0%, transparent 38%)",
+            WebkitMaskImage: "linear-gradient(to right, black 0%, transparent 38%)",
+          }}
+          aria-hidden="true"
+        />
+
+        <div
+          id="inicio"
+          className="relative z-20 order-1 flex flex-col gap-6 px-4 py-8 md:px-7 md:py-10 lg:pointer-events-none lg:min-h-[540px] lg:flex-row lg:items-center"
+        >
         <aside
           aria-label="Atajos"
-          className="hidden h-[320px] w-14 shrink-0 flex-col items-center justify-between rounded-full border border-light-outline-variant/70 bg-white/90 py-2 shadow-lg sm:flex"
+          className="pointer-events-auto hidden h-[320px] w-14 shrink-0 flex-col items-center justify-between rounded-full border border-light-outline-variant/70 bg-white/90 py-2 shadow-lg sm:flex"
         >
           <div className="flex flex-col gap-1.5">
             {rail.map((item, railIndex) => (
@@ -171,13 +174,16 @@ export function StudioFrame() {
           </div>
         </aside>
 
-        <div className="max-w-[36rem] text-light-on-surface">
-          <p className="mb-4 text-[12px] tracking-[0.22em] text-light-on-surface-variant uppercase">
-            Desarrollo — Diseño — Tecnología
-          </p>
-          <h1 className="font-display text-[clamp(2.5rem,5vw,4.2rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
+        <div className="pointer-events-auto max-w-[34rem] rounded-2xl border border-white/60 bg-ivory/75 p-4 text-light-on-surface shadow-sm backdrop-blur-md sm:p-5 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-light-outline-variant/60 bg-white/80 px-3 py-1 backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-deep-violet" />
+            <span className="font-mono text-[11px] tracking-[0.18em] text-light-on-surface-variant uppercase">
+              Desarrollo — Diseño — Tecnología
+            </span>
+          </div>
+          <h1 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
             Páginas que impulsan{" "}
-            <span className="text-muted-violet">negocios.</span>
+            <span className="text-deep-violet">negocios.</span>
           </h1>
           <p className="mt-5 max-w-[42ch] font-body text-[15px] leading-relaxed text-light-on-surface-variant md:text-[17px]">
             Diseñamos y desarrollamos soluciones digitales que conectan marcas, personas y
@@ -187,7 +193,7 @@ export function StudioFrame() {
             <a
               href="#servicios"
               className={cn(
-                "inline-flex items-center gap-2 rounded-full bg-light-primary px-5 py-3 text-sm font-medium text-light-on-primary transition-transform hover:-translate-y-0.5",
+                "inline-flex items-center gap-2 rounded-full bg-light-primary px-5 py-3 text-sm font-medium text-light-on-primary transition-transform hover:-translate-y-0.5 hover:bg-deep-violet",
                 focusRing,
               )}
             >
@@ -197,7 +203,7 @@ export function StudioFrame() {
             <a
               href="#proyectos"
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-light-outline-variant/70 bg-white px-5 py-3 text-sm font-medium text-light-on-surface transition-colors hover:bg-light-surface-container",
+                "inline-flex items-center gap-2 rounded-full border border-light-outline-variant/70 bg-white/90 px-5 py-3 text-sm font-medium text-light-on-surface transition-colors hover:bg-soft-gray",
                 focusRing,
               )}
             >
@@ -205,6 +211,14 @@ export function StudioFrame() {
               Ver showreel
             </a>
           </div>
+          <a
+            href="#nosotros"
+            className="mt-6 hidden items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-light-on-surface-variant uppercase transition-colors hover:text-deep-violet lg:inline-flex"
+          >
+            <Icon name="south" className="animate-bounce text-[15px]" />
+            <span>Desliza para explorar</span>
+          </a>
+        </div>
         </div>
       </div>
 
