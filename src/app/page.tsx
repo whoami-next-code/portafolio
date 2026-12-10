@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { About } from "@/components/about/About";
+import { HomeJsonLd } from "@/components/seo/JsonLd";
 import { Faq } from "@/components/about/Faq";
 import { Process } from "@/components/about/Process";
 import { Contact } from "@/components/footer/Contact";
@@ -10,10 +11,19 @@ import { Services } from "@/components/services/Services";
 import { ScrollStoryteller } from "@/components/studio/ScrollStoryteller";
 import { StudioFrame } from "@/components/studio/StudioFrame";
 import { StudioShowcaseBand } from "@/components/studio/StudioShowcaseBand";
+import { createMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
+
+export const metadata = createMetadata({
+  title: siteConfig.title,
+  description: siteConfig.description,
+  path: "/",
+});
 
 export default function Home() {
   return (
     <div className="relative mx-auto flex min-h-screen w-full max-w-[1600px] flex-col gap-4 px-3 py-3 sm:gap-5 sm:px-4 sm:py-4 md:gap-7 md:px-5 md:py-5 lg:px-6 lg:py-6">
+      <HomeJsonLd />
       <ScrollStoryteller />
 
       {/* Unified atmospheric architectural studio backdrop */}

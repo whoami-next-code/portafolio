@@ -1,5 +1,11 @@
 import { faqs } from "@/lib/content";
+import { faqEntities } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
+
+const areaServed = siteConfig.areaServed.map((name) => ({
+  "@type": name === "Perú" ? "Country" : name === "Huancayo" ? "City" : "AdministrativeArea",
+  name,
+}));
 
 export function JsonLd() {
   const data = {
@@ -12,7 +18,7 @@ export function JsonLd() {
         url: siteConfig.url,
         logo: `${siteConfig.url}/images/brand/whoami-mark.svg`,
         sameAs: [siteConfig.facebook],
-        areaServed: siteConfig.areaServed,
+        areaServed,
       },
       {
         "@type": "ProfessionalService",
@@ -21,8 +27,7 @@ export function JsonLd() {
         url: siteConfig.url,
         image: `${siteConfig.url}${siteConfig.ogImage}`,
         description: siteConfig.description,
-        areaServed: siteConfig.areaServed,
-        priceRange: "$$",
+        areaServed,
         telephone: `+${siteConfig.whatsapp}`,
         sameAs: [siteConfig.facebook],
         serviceType: [...siteConfig.serviceType],
@@ -34,18 +39,20 @@ export function JsonLd() {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Creación de páginas web",
+                name: "Diseño y desarrollo web",
+                url: `${siteConfig.url}/servicios/diseno-web`,
                 description:
-                  "Sitios corporativos y landing pages orientadas a conversión, SEO y presencia comercial.",
+                  "Páginas web profesionales para presentar un negocio y recibir consultas.",
               },
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Tiendas online y ecommerce",
+                name: "Tiendas online",
+                url: `${siteConfig.url}/servicios/tiendas-online`,
                 description:
-                  "Catálogos B2B/B2C, pasarelas de pago e integración con inventario.",
+                  "Tiendas y catálogos con carrito, administración de productos y pedidos.",
               },
             },
             {
@@ -53,17 +60,19 @@ export function JsonLd() {
               itemOffered: {
                 "@type": "Service",
                 name: "Sistemas empresariales a medida",
+                url: `${siteConfig.url}/servicios/sistemas-empresariales`,
                 description:
-                  "Dashboards, CRM, logística, ventas e inventario para la operación diaria.",
+                  "Sistemas de inventario, ventas, cotizaciones y operación diaria.",
               },
             },
             {
               "@type": "Offer",
               itemOffered: {
                 "@type": "Service",
-                name: "Automatización e inteligencia artificial",
+                name: "Automatización empresarial",
+                url: `${siteConfig.url}/servicios/automatizacion-ia`,
                 description:
-                  "Flujos automatizados, integraciones y agentes IA aplicados al negocio.",
+                  "Integración de herramientas y automatización de tareas repetitivas.",
               },
             },
           ],
@@ -78,6 +87,21 @@ export function JsonLd() {
         publisher: { "@id": `${siteConfig.url}/#organization` },
         inLanguage: "es-PE",
       },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
+export function HomeJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
       {
         "@type": "WebPage",
         "@id": `${siteConfig.url}/#webpage`,
@@ -91,14 +115,8 @@ export function JsonLd() {
       {
         "@type": "FAQPage",
         "@id": `${siteConfig.url}/#faq`,
-        mainEntity: faqs.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
+        url: `${siteConfig.url}/#preguntas`,
+        mainEntity: faqEntities(faqs.map((item) => ({ ...item }))),
       },
     ],
   };

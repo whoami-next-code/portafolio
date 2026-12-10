@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { serviceColumns, whatsappForService } from "@/lib/content";
 import { eyebrowMono, focusRing, glassPanel } from "@/lib/styles";
@@ -60,6 +61,12 @@ export function Services() {
               </span>
             ))}
           </div>
+          <Link
+            href="/servicios/diseno-web"
+            className={cn("w-fit font-label text-label-md font-bold text-cream hover:text-violet-soft", focusRing)}
+          >
+            Ver diseño web
+          </Link>
         </div>
 
         <div className="lg:col-span-7">
@@ -170,6 +177,12 @@ export function Services() {
               </span>
             ))}
           </div>
+          <Link
+            href="/servicios/sistemas-empresariales"
+            className={cn("w-fit font-label text-label-md font-bold text-cream hover:text-violet-soft", focusRing)}
+          >
+            Ver sistemas empresariales
+          </Link>
         </div>
       </div>
 
@@ -198,9 +211,12 @@ export function Services() {
                 {item.body}
               </p>
             </div>
-            <span className="border-t border-violet-soft/20 pt-3 font-label text-label-md font-bold text-cream">
+            <Link
+              href={item.href}
+              className="border-t border-violet-soft/20 pt-3 font-label text-label-md font-bold text-cream hover:text-violet-soft"
+            >
               {item.meta}
-            </span>
+            </Link>
           </div>
         ))}
       </div>

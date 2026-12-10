@@ -28,7 +28,7 @@ export const about = {
   eyebrow: "Sobre WhoAmI",
   title: "Tu socio digital para atraer clientes y operar mejor.",
   lead: "WhoAmI crea páginas web, tiendas online y sistemas a medida para empresas en Perú que necesitan verse profesionales y vender o atender con más orden.",
-  body: "No entregamos plantillas genéricas: diseñamos, desarrollamos y lanzamos soluciones pensadas para que el visitante confíe, consulte y se convierta en cliente.",
+  body: "No entregamos plantillas genéricas: diseñamos, desarrollamos y lanzamos soluciones pensadas para que el visitante confíe, consulte y se convierta en cliente. Atendemos empresas en Huancayo, Junín y el resto del Perú.",
   chips: [
     { icon: "language", label: "Páginas web", tone: "violet" },
     { icon: "storefront", label: "Ecommerce", tone: "blue" },
@@ -81,6 +81,7 @@ export const serviceColumns = [
     title: "Ecommerce",
     body: "Tiendas online, catálogos B2B/B2C, pasarelas de pago y sincronización directa con inventario y facturación.",
     meta: "Catálogos · Pagos · Paneles",
+    href: "/servicios/tiendas-online",
   },
   {
     index: "04 / IDENTIDAD",
@@ -89,6 +90,7 @@ export const serviceColumns = [
     title: "Branding Digital",
     body: "Identidad visual, sistemas de logotipo, tipografía, paletas cromáticas y aplicaciones digitales consistentes.",
     meta: "Identidad · Sistemas Visuales",
+    href: "/servicios",
   },
   {
     index: "05 / INTELIGENCIA",
@@ -97,6 +99,7 @@ export const serviceColumns = [
     title: "Automatización e IA",
     body: "Integraciones entre APIs, orquestación de flujos y soluciones de inteligencia artificial aplicadas al negocio.",
     meta: "APIs · Flujos · Agentes IA",
+    href: "/servicios/automatizacion-ia",
   },
 ] as const;
 
@@ -306,15 +309,16 @@ export const reasons = [
 
 export const footerColumns = {
   studio: [
-    { href: "#inicio", label: "Inicio" },
-    { href: "#servicios", label: "Servicios" },
-    { href: "#proyectos", label: "Proyectos" },
-    { href: "#nosotros", label: "Nosotros" },
+    { href: "/", label: "Inicio" },
+    { href: "/servicios", label: "Servicios" },
+    { href: "/proyectos", label: "Proyectos" },
+    { href: "/nosotros", label: "Nosotros" },
+    { href: "/blog", label: "Blog" },
   ],
   solutions: [
-    { href: "#servicios", label: "Diseño y Desarrollo Web" },
-    { href: "#servicios", label: "Sistemas Empresariales" },
-    { href: "#servicios", label: "Ecommerce & Catálogos" },
-    { href: "#servicios", label: "Branding Digital" },
+    { href: "/servicios/diseno-web", label: "Diseño y Desarrollo Web" },
+    { href: "/servicios/sistemas-empresariales", label: "Sistemas Empresariales" },
+    { href: "/servicios/tiendas-online", label: "Ecommerce y Catálogos" },
+    { href: "/servicios/automatizacion-ia", label: "Automatización e IA" },
   ],
 } as const;

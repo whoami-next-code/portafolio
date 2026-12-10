@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.BING_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -14,27 +15,10 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
-  keywords: [
-    "crear página web",
-    "crear pagina web Perú",
-    "diseño de páginas web",
-    "desarrollo web",
-    "tienda online",
-    "ecommerce Perú",
-    "sistemas empresariales",
-    "software a medida",
-    "landing page",
-    "WhoAmI",
-    "estudio de tecnología",
-    "Perú",
-  ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "business",
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
@@ -68,9 +52,10 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  verification: googleVerification
-    ? { google: googleVerification }
-    : undefined,
+  verification: {
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+  },
   icons: {
     icon: [{ url: "/images/brand/whoami-mark.svg", type: "image/svg+xml" }],
     apple: [{ url: "/images/brand/whoami-mark.svg" }],
@@ -83,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth dark" suppressHydrationWarning>
+    <html lang="es-PE" className="scroll-smooth dark" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

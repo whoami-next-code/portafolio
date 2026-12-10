@@ -1,10 +1,9 @@
 export const siteConfig = {
   name: "WhoAmI",
   url: "https://whoami.business",
-  title:
-    "WhoAmI | Crear página web, tienda online y software a medida en Perú",
+  title: "WhoAmI | Diseño Web y Desarrollo de Software en Perú",
   description:
-    "Estudio en Perú para crear páginas web, tiendas online, sistemas empresariales y automatización. Diseñamos y desarrollamos soluciones digitales listas para atraer clientes y operar tu negocio.",
+    "Creamos páginas web profesionales, tiendas online y sistemas empresariales a medida. Desarrollo web en Perú con atención en Huancayo.",
   locale: "es_PE",
   email: undefined as string | undefined,
   whatsapp: "51931005970",
@@ -13,7 +12,7 @@ export const siteConfig = {
   // Prefer raster for social crawlers; SVG cover kept as brand asset.
   ogImage: "/images/studio/fondo.jpeg",
   gtmIds: ["GTM-TZCXS4V8", "GTM-K4V97M7B"] as const,
-  areaServed: "Perú",
+  areaServed: ["Perú", "Junín", "Huancayo"] as const,
   serviceType: [
     "Creación de páginas web",
     "Diseño y desarrollo web",
