@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://whoami.business
+Sitemap: https://whoami.business/sitemap.xml
