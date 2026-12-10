@@ -1,10 +1,75 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  title: "WhoAmI — Estudio de Tecnología, Software y Experiencias Digitales",
-  description:
-    "Diseñamos y desarrollamos soluciones digitales que conectan marcas, personas y tecnología para crear nuevas oportunidades.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.title,
+    template: `%s · ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "WhoAmI",
+    "desarrollo web",
+    "software a medida",
+    "sistemas empresariales",
+    "ecommerce",
+    "Next.js",
+    "Perú",
+    "estudio de tecnología",
+  ],
+  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
+  category: "technology",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: siteConfig.locale,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [
+      {
+        url: siteConfig.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — estudio de tecnología`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: googleVerification
+    ? { google: googleVerification }
+    : undefined,
+  icons: {
+    icon: [{ url: "/images/brand/whoami-mark.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/images/brand/whoami-mark.svg" }],
+  },
 };
 
 export default function RootLayout({
@@ -30,6 +95,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap"
         />
+        <JsonLd />
       </head>
       <body className="bg-night font-body text-ivory antialiased selection:bg-violet-soft selection:text-paper">
         {children}

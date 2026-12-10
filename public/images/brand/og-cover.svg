@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#141218"/>
+  <circle cx="980" cy="120" r="220" fill="#5541A5" fill-opacity="0.28"/>
+  <circle cx="180" cy="520" r="180" fill="#5541A5" fill-opacity="0.16"/>
+  <circle cx="96" cy="120" r="48" fill="#1C1B22" stroke="#E7DCCB" stroke-width="3"/>
+  <path d="M72 98L84.5 138h7.2L96 112.5 100.3 138h7.2L120 98h-7.4l-8.6 26.2L98.2 98h-2.1L88 124.2 79.4 98H72z" fill="#F4F0E9"/>
+  <circle cx="118" cy="92" r="7" fill="#5541A5"/>
+  <text x="168" y="132" fill="#F4F0E9" font-family="Georgia, serif" font-size="54" font-weight="600">WhoAmI</text>
+  <text x="96" y="300" fill="#F4F0E9" font-family="Georgia, serif" font-size="64" font-weight="600">Páginas que impulsan negocios.</text>
+  <text x="96" y="360" fill="#B7B0A6" font-family="Arial, sans-serif" font-size="28">Estudio de tecnología, software y experiencias digitales.</text>
+  <text x="96" y="540" fill="#D4C6FF" font-family="Arial, sans-serif" font-size="22">whoami.business</text>
+</svg>
