@@ -1,8 +1,17 @@
 export const whatsappHref =
   "https://wa.me/51931005970?text=" +
   encodeURIComponent(
-    "Hola WhoAmI, quiero conversar sobre un proyecto tecnológico.",
+    "Hola WhoAmI, quiero cotizar una página web / sistema digital para mi negocio.",
   );
+
+export function whatsappForService(service: string) {
+  return (
+    "https://wa.me/51931005970?text=" +
+    encodeURIComponent(
+      `Hola WhoAmI, me interesa ${service}. Quiero una propuesta para mi negocio.`,
+    )
+  );
+}
 
 export const facebookHref =
   "https://www.facebook.com/people/whoamiStudio/61595534092283/";
@@ -17,15 +26,52 @@ export const navLinks = [
 
 export const about = {
   eyebrow: "Sobre WhoAmI",
-  title: "Ingeniería de software con criterio editorial.",
-  lead: "WhoAmI es una compañía de tecnología enfocada en convertir visiones estratégicas en productos digitales, plataformas empresariales y experiencias web de alto calibre.",
-  body: "Operamos en la intersección entre la arquitectura de software, el diseño de interfaces y la estrategia de negocio, construyendo sistemas sólidos que perduran y escalan.",
+  title: "Tu socio digital para atraer clientes y operar mejor.",
+  lead: "WhoAmI crea páginas web, tiendas online y sistemas a medida para empresas en Perú que necesitan verse profesionales y vender o atender con más orden.",
+  body: "No entregamos plantillas genéricas: diseñamos, desarrollamos y lanzamos soluciones pensadas para que el visitante confíe, consulte y se convierta en cliente.",
   chips: [
-    { icon: "precision_manufacturing", label: "Tecnología", tone: "violet" },
-    { icon: "auto_awesome", label: "Creatividad", tone: "blue" },
-    { icon: "apartment", label: "Corporativo", tone: "ink" },
+    { icon: "language", label: "Páginas web", tone: "violet" },
+    { icon: "storefront", label: "Ecommerce", tone: "blue" },
+    { icon: "apartment", label: "Sistemas", tone: "ink" },
   ],
 } as const;
+
+export const heroCopy = {
+  eyebrow: "Creación de páginas web · Tiendas · Sistemas",
+  titleLead: "Creamos páginas web",
+  titleAccent: "que traen clientes.",
+  body: "Si buscas crear una página web, una tienda online o un sistema para tu empresa en Perú, te acompañamos desde la idea hasta el lanzamiento — con diseño claro, SEO técnico y contacto directo por WhatsApp.",
+  primaryCta: "Cotizar por WhatsApp",
+  secondaryCta: "Ver casos reales",
+} as const;
+
+export const faqs = [
+  {
+    question: "¿Qué servicios ofrece WhoAmI?",
+    answer:
+      "Creamos páginas web corporativas, landing pages, tiendas online, catálogos digitales, sistemas empresariales (ventas, inventario, logística, CRM) y automatizaciones con IA. Todo a medida para tu negocio.",
+  },
+  {
+    question: "¿Pueden crear una página web para mi empresa en Perú?",
+    answer:
+      "Sí. Diseñamos y desarrollamos sitios web profesionales listos para publicar, optimizados para verse bien en celular y para que Google pueda indexarlos. Incluyen formularios o WhatsApp para que te contacten.",
+  },
+  {
+    question: "¿Cuánto demora un proyecto?",
+    answer:
+      "Una landing o sitio corporativo suele tomar de 1 a 3 semanas según alcance. Un ecommerce o sistema a medida se define en una propuesta clara después de entender tu operación.",
+  },
+  {
+    question: "¿Cómo empiezo y cómo cotizo?",
+    answer:
+      "Escríbenos por WhatsApp con qué necesitas (página web, tienda, sistema u otro). Te pedimos contexto del negocio, te proponemos alcance y te damos una cotización sin rodeos.",
+  },
+  {
+    question: "¿Trabajan con negocios que recién empiezan?",
+    answer:
+      "Sí. Atendemos emprendedores y empresas que necesitan presencia digital seria: desde la primera página web hasta plataformas que ya operan ventas, stock o logística.",
+  },
+] as const;
 
 export const serviceColumns = [
   {
@@ -163,8 +209,8 @@ export const capabilities = [
     icon: "language",
     tone: "violet",
     title: "Desarrollo web",
-    body: "Sitios corporativos, plataformas y aplicaciones web en Next.js, React y TypeScript con arquitectura SEO técnica y rendimiento optimizado.",
-    tags: ["Next.js & React", "TypeScript", "SEO Técnico"],
+    body: "Creamos páginas web corporativas y landing pages en Next.js y React, con SEO técnico, velocidad y diseño listo para que te encuentren y te contacten.",
+    tags: ["Crear página web", "Next.js & React", "SEO Técnico"],
   },
   {
     id: "systems",
@@ -243,18 +289,18 @@ export const phases = [
 export const reasons = [
   {
     iconTone: "violet",
-    title: "Cero plantillas genéricas",
-    body: "Cada interfaz responde a la identidad y operación específica de tu empresa.",
+    title: "Hecho para convertir",
+    body: "La página no solo se ve bien: guía al visitante a escribirte, cotizar o comprar.",
   },
   {
     iconTone: "blue",
     title: "Visión de producto completa",
-    body: "Unimos marca, experiencia de usuario e ingeniería de sistemas sin fricciones.",
+    body: "Unimos marca, experiencia de usuario e ingeniería sin fricciones ni intermediarios.",
   },
   {
     iconTone: "violet",
     title: "Comunicación directa",
-    body: "Trato transparente con especialistas involucrados en cada etapa del proyecto.",
+    body: "Cotizas y avanzas por WhatsApp con quien construye el proyecto, sin rodeos.",
   },
 ] as const;
 

@@ -17,13 +17,13 @@ export function Contact() {
         aria-hidden="true"
       />
 
-      <span className={cn(eyebrowMono, "relative z-10")}>Siguiente Paso</span>
+      <span className={cn(eyebrowMono, "relative z-10")}>Cotiza tu proyecto</span>
       <h2 className="relative z-10 max-w-3xl text-balance font-display text-display-md-mobile font-semibold text-ivory md:text-display-md">
-        Construyamos la próxima etapa digital de tu empresa.
+        ¿Necesitas una página web, tienda o sistema? Empecemos hoy.
       </h2>
       <p className="relative z-10 max-w-prose text-pretty font-body text-body-lg text-mist">
-        Cuéntanos sobre tu producto, sistema empresarial o plataforma web y
-        definamos juntos la arquitectura adecuada.
+        Cuéntanos qué quieres lograr — atraer clientes, vender online u ordenar
+        tu operación — y te proponemos el alcance con claridad por WhatsApp.
       </p>
       <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-2">
         <a
@@ -36,7 +36,7 @@ export function Contact() {
           )}
         >
           <span className="font-label text-label-lg font-bold">
-            Escribir por WhatsApp
+            Solicitar cotización por WhatsApp
           </span>
           <Icon name="arrow_forward" className="text-[18px]" />
         </a>

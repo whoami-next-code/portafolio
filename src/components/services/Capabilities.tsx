@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
-import { capabilities, whatsappHref } from "@/lib/content";
+import { capabilities, whatsappForService } from "@/lib/content";
 import { darkArchitecturalPanel, focusRing } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -66,7 +66,7 @@ export function Capabilities() {
             </div>
             <div className="border-t border-violet-soft/20 pt-3">
               <a
-                href={whatsappHref}
+                href={whatsappForService(active.title.toLowerCase())}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cn(
@@ -74,7 +74,7 @@ export function Capabilities() {
                   focusRing,
                 )}
               >
-                <span>Consultar por {active.title.toLowerCase()}</span>
+                <span>Cotizar {active.title.toLowerCase()}</span>
                 <Icon name="arrow_forward" className="text-[16px]" />
               </a>
             </div>

@@ -1,5 +1,5 @@
 import { Icon } from "@/components/Icon";
-import { serviceColumns } from "@/lib/content";
+import { serviceColumns, whatsappForService } from "@/lib/content";
 import { eyebrowMono, focusRing, glassPanel } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -14,19 +14,25 @@ export function Services() {
     >
       <div className="flex flex-col justify-between gap-6 border-b border-violet-soft/20 pb-8 md:flex-row md:items-end">
         <div className="flex max-w-2xl flex-col gap-3">
-          <span className={eyebrowMono}>Servicios Especializados</span>
+          <span className={eyebrowMono}>Servicios para tu negocio</span>
           <h2 className="text-balance font-display text-display-md-mobile font-semibold text-ivory md:text-display-md">
-            Soluciones diseñadas para operar y diferenciar.
+            Crear página web, vender online y operar con sistemas claros.
           </h2>
+          <p className="text-pretty font-body text-body-md text-mist">
+            Servicios pensados para quien busca presencia digital profesional y
+            resultados: consultas, ventas y operación ordenada.
+          </p>
         </div>
         <a
-          href="#proyectos"
+          href={whatsappForService("crear una página web o un sistema digital")}
+          target="_blank"
+          rel="noopener noreferrer"
           className={cn(
             "inline-flex items-center gap-2 rounded-full border border-violet-soft/40 px-4 py-2 font-label text-label-lg font-bold text-cream transition-all duration-state-change hover:-translate-y-0.5 hover:bg-deep-violet hover:text-ivory",
             focusRing,
           )}
         >
-          <span>Ver proyectos</span>
+          <span>Cotizar servicio</span>
           <Icon name="arrow_forward" className="text-title-md" />
         </a>
       </div>
@@ -37,12 +43,12 @@ export function Services() {
             01 / WEB & EXPERIENCIAS
           </span>
           <h3 className="text-balance font-headline text-headline-lg-mobile font-medium text-ivory md:text-headline-lg">
-            Diseño y Desarrollo Web
+            Crear página web profesional
           </h3>
           <p className="text-pretty font-body text-body-md text-mist">
-            Sitios corporativos, landing pages de conversión y experiencias web a
-            medida con arquitectura SEO técnica, rendimiento optimizado y diseño
-            adaptable.
+            Sitios corporativos, landing pages de conversión y páginas web a
+            medida con SEO técnico, buen rendimiento en celular y botones claros
+            para que te escriban o compren.
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             {["UX/UI Editorial", "Next.js & React", "Responsive"].map((tag) => (

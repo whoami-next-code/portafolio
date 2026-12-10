@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { About } from "@/components/about/About";
+import { Faq } from "@/components/about/Faq";
 import { Process } from "@/components/about/Process";
 import { Contact } from "@/components/footer/Contact";
 import { Footer } from "@/components/footer/Footer";
@@ -58,6 +59,10 @@ export default function Home() {
 
         <div id="metodologia" data-section="metodologia" data-reveal>
           <Process />
+        </div>
+
+        <div data-section="preguntas" data-reveal>
+          <Faq />
         </div>
 
         <div data-section="contacto" data-reveal>

@@ -6,7 +6,7 @@ import { Logo } from "@/components/navigation/Logo";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { ExperienceHud } from "@/components/studio/ExperienceHud";
 import { Experience } from "@/experience/Experience";
-import { navLinks, projects, whatsappHref } from "@/lib/content";
+import { heroCopy, navLinks, projects, whatsappHref } from "@/lib/content";
 import { useExperienceStore } from "@/experience/store";
 import { focusRing } from "@/lib/styles";
 import { cn } from "@/lib/utils";
@@ -20,9 +20,9 @@ const rail = [
 ];
 
 const offerings = [
-  { icon: "language", label: "Sitios web que presentan la marca y convierten visitas." },
-  { icon: "storefront", label: "Tiendas y catálogos listos para vender." },
-  { icon: "terminal", label: "Sistemas a medida para el trabajo diario." },
+  { icon: "language", label: "Páginas web para presentar tu marca y recibir consultas." },
+  { icon: "storefront", label: "Tiendas online y catálogos listos para vender." },
+  { icon: "terminal", label: "Sistemas a medida para operar ventas e inventario." },
 ];
 
 const cardShell =
@@ -77,7 +77,7 @@ export function StudioFrame() {
             rel="noopener noreferrer"
             className="hidden items-center gap-3 rounded-full bg-ink py-1.5 pr-1.5 pl-4 text-[12px] font-medium text-paper md:inline-flex"
           >
-            Escribir por WhatsApp
+            {heroCopy.primaryCta}
             <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-paper text-ink">
               <Icon name="arrow_forward" className="text-[16px]" />
             </span>
@@ -114,7 +114,7 @@ export function StudioFrame() {
               onClick={() => setOpen(false)}
               className="inline-flex items-center justify-center rounded-full bg-ink px-4 py-3 text-sm font-medium text-paper"
             >
-              Escribir por WhatsApp
+              {heroCopy.primaryCta}
             </a>
           </div>
         </div>
@@ -164,16 +164,15 @@ export function StudioFrame() {
             <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-violet-soft/30 bg-night-soft px-3 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-violet-soft" />
               <span className="font-mono text-[11px] tracking-[0.16em] text-cream uppercase">
-                Desarrollo — Diseño — Tecnología
+                {heroCopy.eyebrow}
               </span>
             </div>
-            <h1 className="max-w-[14ch] font-display text-[clamp(2.25rem,4.8vw,3.75rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
-              Páginas que impulsan{" "}
-              <span className="text-violet-soft">negocios.</span>
+            <h1 className="max-w-[16ch] font-display text-[clamp(2.25rem,4.8vw,3.75rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
+              {heroCopy.titleLead}{" "}
+              <span className="text-violet-soft">{heroCopy.titleAccent}</span>
             </h1>
-            <p className="mt-4 max-w-[38ch] font-body text-[15px] leading-relaxed text-mist md:text-[16px]">
-              Diseñamos y desarrollamos soluciones digitales que conectan marcas, personas y
-              tecnología para crear nuevas oportunidades.
+            <p className="mt-4 max-w-[42ch] font-body text-[15px] leading-relaxed text-mist md:text-[16px]">
+              {heroCopy.body}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
@@ -185,7 +184,7 @@ export function StudioFrame() {
                   focusRing,
                 )}
               >
-                Escribir por WhatsApp
+                {heroCopy.primaryCta}
                 <Icon name="arrow_forward" className="text-[16px]" />
               </a>
               <a
@@ -195,7 +194,7 @@ export function StudioFrame() {
                   focusRing,
                 )}
               >
-                Ver proyectos
+                {heroCopy.secondaryCta}
               </a>
             </div>
           </div>
@@ -284,10 +283,10 @@ export function StudioFrame() {
           <Icon name="deployed_code" className="text-paper/80" />
           <div>
             <p className="font-display text-[1.5rem] leading-[1.05] sm:text-[1.65rem]">
-              Traigamos tu próximo sitio a producción.
+              Cotiza tu página web o sistema hoy.
             </p>
             <p className="mt-2 text-sm text-paper/80">
-              Cuéntanos el proyecto por WhatsApp.
+              Te respondemos por WhatsApp con alcance y siguiente paso.
             </p>
           </div>
           <div className="mt-4 flex items-end justify-end">
