@@ -17,10 +17,11 @@ export const facebookHref =
   "https://www.facebook.com/people/whoamiStudio/61595534092283/";
 
 export const navLinks = [
-  { href: "#inicio", label: "Inicio" },
-  { href: "#servicios", label: "Servicios" },
-  { href: "#proyectos", label: "Proyectos" },
-  { href: "#nosotros", label: "Nosotros" },
+  { href: "/", label: "Inicio" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/proyectos", label: "Proyectos" },
+  { href: "/nosotros", label: "Nosotros" },
+  { href: "/blog", label: "Blog" },
   { href: "#contacto", label: "Contacto" },
 ] as const;
 

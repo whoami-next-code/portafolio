@@ -13,16 +13,28 @@ import { cn } from "@/lib/utils";
 
 const rail = [
   { icon: "home", label: "Inicio", href: "#inicio" },
-  { icon: "grid_view", label: "Servicios", href: "#servicios" },
-  { icon: "folder_open", label: "Proyectos", href: "#proyectos" },
+  { icon: "grid_view", label: "Servicios", href: "/servicios" },
+  { icon: "folder_open", label: "Proyectos", href: "/proyectos" },
   { icon: "code", label: "Capacidades", href: "#capacidades" },
-  { icon: "group", label: "Nosotros", href: "#nosotros" },
+  { icon: "group", label: "Nosotros", href: "/nosotros" },
 ];
 
 const offerings = [
-  { icon: "language", label: "Páginas web para presentar tu marca y recibir consultas." },
-  { icon: "storefront", label: "Tiendas online y catálogos listos para vender." },
-  { icon: "terminal", label: "Sistemas a medida para operar ventas e inventario." },
+  {
+    icon: "language",
+    label: "Páginas web para presentar tu marca y recibir consultas.",
+    href: "/servicios/diseno-web",
+  },
+  {
+    icon: "storefront",
+    label: "Tiendas online y catálogos listos para vender.",
+    href: "/servicios/tiendas-online",
+  },
+  {
+    icon: "terminal",
+    label: "Sistemas a medida para operar ventas e inventario.",
+    href: "/servicios/sistemas-empresariales",
+  },
 ];
 
 const cardShell =
@@ -268,13 +280,14 @@ export function StudioFrame() {
           </p>
           <div className="mt-3 grid grid-cols-1 gap-2 min-[520px]:grid-cols-3 md:grid-cols-1 xl:grid-cols-3">
             {offerings.map((item) => (
-              <div
+              <a
                 key={item.label}
-                className="rounded-xl border border-violet-soft/30 bg-deep-violet/10 px-2.5 py-3"
+                href={item.href}
+                className="rounded-xl border border-violet-soft/30 bg-deep-violet/10 px-2.5 py-3 transition-colors hover:border-violet-soft/60 hover:bg-violet-soft/15"
               >
                 <Icon name={item.icon} className="text-[18px] text-violet-soft" />
                 <p className="mt-2.5 text-[12px] leading-snug text-ivory">{item.label}</p>
-              </div>
+              </a>
             ))}
           </div>
         </section>

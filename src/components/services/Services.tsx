@@ -24,18 +24,29 @@ export function Services() {
             resultados: consultas, ventas y operación ordenada.
           </p>
         </div>
-        <a
-          href={whatsappForService("crear una página web o un sistema digital")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "inline-flex items-center gap-2 rounded-full border border-violet-soft/40 px-4 py-2 font-label text-label-lg font-bold text-cream transition-all duration-state-change hover:-translate-y-0.5 hover:bg-deep-violet hover:text-ivory",
-            focusRing,
-          )}
-        >
-          <span>Cotizar servicio</span>
-          <Icon name="arrow_forward" className="text-title-md" />
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/servicios"
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full border border-violet-soft/40 px-4 py-2 font-label text-label-lg font-bold text-cream transition-all duration-state-change hover:-translate-y-0.5 hover:bg-deep-violet hover:text-ivory",
+              focusRing,
+            )}
+          >
+            <span>Ver todos los servicios</span>
+            <Icon name="arrow_forward" className="text-title-md" />
+          </Link>
+          <a
+            href={whatsappForService("crear una página web o un sistema digital")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2 font-label text-label-lg font-bold text-paper transition-all duration-state-change hover:-translate-y-0.5",
+              focusRing,
+            )}
+          >
+            <span>Cotizar</span>
+          </a>
+        </div>
       </div>
 
       <div className="group grid grid-cols-1 items-center gap-8 rounded-2xl border border-violet-soft/25 bg-night/50 p-6 shadow-sm transition-all duration-surface-enter hover:border-violet-soft/50 md:p-10 lg:grid-cols-12">
