@@ -12,12 +12,12 @@ import { StudioShowcaseBand } from "@/components/studio/StudioShowcaseBand";
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col gap-4 px-3 py-3 md:gap-6 md:px-6 md:py-5">
+    <div className="relative mx-auto flex min-h-screen w-full max-w-[1600px] flex-col gap-4 px-3 py-3 sm:gap-5 sm:px-4 sm:py-4 md:gap-7 md:px-5 md:py-5 lg:px-6 lg:py-6">
       <ScrollStoryteller />
 
       {/* Unified atmospheric architectural studio backdrop */}
       <div
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-warm-beige"
+        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-night"
         aria-hidden="true"
       >
         <Image
@@ -26,16 +26,16 @@ export default function Home() {
           fill
           priority
           sizes="100vw"
-          className="scale-105 object-cover object-center opacity-25 saturate-[0.85]"
+          className="page-backdrop-image scale-105 object-cover object-center saturate-[0.7] dark:saturate-[0.6]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-warm-beige/80 via-warm-beige/72 to-warm-beige/90 backdrop-blur-[2px]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-night/88 via-night/80 to-night dark:from-night/90 dark:via-night/84" />
       </div>
 
-      <div className="mx-auto w-full max-w-[1440px]" data-section="inicio">
+      <div className="w-full" data-section="inicio">
         <StudioFrame />
       </div>
 
-      <main className="mx-auto flex w-full max-w-[1360px] flex-col gap-gutter-xl md:gap-gutter-2xl">
+      <main className="flex w-full flex-col gap-gutter-xl md:gap-gutter-2xl">
         <div data-section="nosotros" data-reveal>
           <About />
         </div>

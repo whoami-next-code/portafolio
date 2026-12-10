@@ -103,7 +103,7 @@ export function InteractiveObject({
           zIndexRange={[20, 0]}
           style={{ pointerEvents: "none" }}
         >
-          <div className="whitespace-nowrap rounded-full border border-white/80 bg-ivory/95 px-3 py-1 text-[11px] font-medium text-graphite shadow-lg backdrop-blur-md">
+          <div className="whitespace-nowrap rounded-full border border-white/80 bg-paper/95 px-3 py-1 text-[11px] font-medium text-ink shadow-lg backdrop-blur-md">
             <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-deep-violet" />
             {meta.label}
           </div>

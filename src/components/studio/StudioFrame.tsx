@@ -3,9 +3,11 @@
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/navigation/Logo";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { ExperienceHud } from "@/components/studio/ExperienceHud";
 import { Experience } from "@/experience/Experience";
-import { navLinks, projects } from "@/lib/content";
+import { navLinks, projects, whatsappHref } from "@/lib/content";
+import { useExperienceStore } from "@/experience/store";
 import { focusRing } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
@@ -23,11 +25,12 @@ const offerings = [
   { icon: "terminal", label: "Sistemas a medida para el trabajo diario." },
 ];
 
-const WHATSAPP =
-  "https://wa.me/51931005970?text=Hola%20WhoAmI%2C%20quiero%20conversar%20sobre%20un%20proyecto%20tecnol%C3%B3gico.";
+const cardShell =
+  "rounded-[22px] border border-violet-soft/35 bg-night-soft text-ivory shadow-[var(--theme-card-shadow)]";
 
 export function StudioFrame() {
   const [open, setOpen] = useState(false);
+  const activeSection = useExperienceStore((state) => state.activeSection);
   const [index, setIndex] = useState(0);
   const project = projects[index] ?? projects[0];
   const total = String(projects.length).padStart(2, "0");
@@ -38,16 +41,16 @@ export function StudioFrame() {
   }
 
   return (
-    <section className="relative overflow-hidden rounded-[28px] border border-white/75 bg-ivory/95 shadow-[0_30px_80px_rgba(32,32,39,0.14)] backdrop-blur-md">
-      <header className="relative z-30 flex items-center justify-between gap-3 px-4 pt-4 md:px-6">
-        <a href="#inicio" className={cn("flex items-center gap-2.5 text-light-on-surface", focusRing)}>
+    <section className="relative overflow-hidden rounded-[24px] border border-violet-soft/25 bg-night-raised text-ivory shadow-[var(--theme-panel-shadow)] sm:rounded-[28px]">
+      <header className="relative z-30 flex items-center justify-between gap-3 border-b border-violet-soft/15 px-3 py-3 sm:px-5 md:px-6">
+        <a href="#inicio" className={cn("flex items-center gap-2.5 text-ivory", focusRing)}>
           <Logo />
           <span className="text-[11px] tracking-[0.22em] uppercase">WhoAmI</span>
         </a>
 
         <nav
           aria-label="Principal"
-          className="hidden items-center gap-1 rounded-full border border-light-outline-variant/60 bg-light-surface-container-lowest/90 px-1.5 py-1.5 shadow-sm md:flex"
+          className="hidden items-center gap-1 rounded-full border border-violet-soft/25 bg-night-soft px-1.5 py-1.5 shadow-sm lg:flex"
         >
           {navLinks.map((item) => (
             <a
@@ -56,9 +59,9 @@ export function StudioFrame() {
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-[12px] transition-colors",
                 focusRing,
-                item.active
-                  ? "bg-light-primary text-light-on-primary"
-                  : "text-light-on-surface hover:bg-light-surface-container",
+                item.href === `#${activeSection}`
+                  ? "bg-ink text-paper"
+                  : "text-cream hover:bg-violet-soft/10",
               )}
             >
               {item.label}
@@ -67,14 +70,15 @@ export function StudioFrame() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
-            href={WHATSAPP}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-3 rounded-full bg-light-primary py-1.5 pr-1.5 pl-4 text-[12px] font-medium text-light-on-primary md:inline-flex"
+            className="hidden items-center gap-3 rounded-full bg-ink py-1.5 pr-1.5 pl-4 text-[12px] font-medium text-paper md:inline-flex"
           >
-            Iniciar un proyecto
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-light-on-surface">
+            Escribir por WhatsApp
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-paper text-ink">
               <Icon name="arrow_forward" className="text-[16px]" />
             </span>
           </a>
@@ -83,7 +87,7 @@ export function StudioFrame() {
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-light-outline-variant/70 bg-white text-light-on-surface md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-violet-soft/30 bg-night-soft text-ivory lg:hidden"
           >
             <Icon name={open ? "close" : "menu"} className="text-title-md" />
           </button>
@@ -91,176 +95,159 @@ export function StudioFrame() {
       </header>
 
       {open ? (
-        <div className="relative z-30 mx-4 mt-3 rounded-2xl border border-light-outline-variant/70 bg-white p-4 shadow-lg md:hidden">
+        <div className="relative z-30 mx-3 mt-3 rounded-2xl border border-violet-soft/25 bg-night-soft p-4 shadow-lg sm:mx-4 lg:hidden">
           <div className="flex flex-col gap-3">
             {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="font-title text-title-md font-bold text-light-on-surface"
+                className="font-title text-title-md font-bold text-ivory"
               >
                 {item.label}
               </a>
             ))}
             <a
-              href={WHATSAPP}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center rounded-full bg-light-primary px-4 py-3 text-sm font-medium text-light-on-primary"
+              className="inline-flex items-center justify-center rounded-full bg-ink px-4 py-3 text-sm font-medium text-paper"
             >
-              Iniciar un proyecto
+              Escribir por WhatsApp
             </a>
           </div>
         </div>
       ) : null}
 
-      <div className="relative flex flex-col lg:block">
-        {/* Single Responsive 3D Stage (flow on mobile/tablet, right hero stage on desktop) */}
-        <div className="order-2 mx-4 mb-4 h-[280px] overflow-hidden rounded-2xl border border-white/80 bg-warm-beige shadow-inner sm:h-[340px] lg:absolute lg:inset-y-0 lg:right-0 lg:z-0 lg:order-none lg:m-0 lg:h-full lg:w-[64%] lg:rounded-none lg:border-0 lg:shadow-none">
-          <div className="relative h-full w-full">
-            <Experience className="h-full w-full" />
-            <ExperienceHud />
-          </div>
-        </div>
-        <div
-          className="pointer-events-none absolute inset-y-0 right-0 z-[1] hidden w-[64%] bg-gradient-to-r from-ivory via-ivory/45 to-transparent lg:block"
-          style={{
-            maskImage: "linear-gradient(to right, black 0%, transparent 38%)",
-            WebkitMaskImage: "linear-gradient(to right, black 0%, transparent 38%)",
-          }}
-          aria-hidden="true"
-        />
-
-        <div
-          id="inicio"
-          className="relative z-20 order-1 flex flex-col gap-6 px-4 py-8 md:px-7 md:py-10 lg:pointer-events-none lg:min-h-[540px] lg:flex-row lg:items-center"
-        >
-        <aside
-          aria-label="Atajos"
-          className="pointer-events-auto hidden h-[320px] w-14 shrink-0 flex-col items-center justify-between rounded-full border border-light-outline-variant/70 bg-white/90 py-2 shadow-lg sm:flex"
-        >
-          <div className="flex flex-col gap-1.5">
-            {rail.map((item, railIndex) => (
-              <a
-                key={item.label}
-                href={item.href}
-                aria-label={item.label}
-                className={cn(
-                  "flex h-9 w-9 items-center justify-center rounded-full transition-colors",
-                  focusRing,
-                  railIndex === 0
-                    ? "bg-light-primary text-light-on-primary"
-                    : "text-light-on-surface hover:bg-light-surface-container",
-                )}
-              >
-                <Icon name={item.icon} className="text-[18px]" />
-              </a>
-            ))}
-          </div>
-          <div className="flex flex-col items-center gap-2 pb-1">
+      {/* Hero: rail + copy | escena 3D enmarcada */}
+      <div
+        id="inicio"
+        className="grid grid-cols-1 items-center gap-5 px-3 py-5 sm:gap-6 sm:px-5 sm:py-6 md:px-6 lg:grid-cols-2 lg:gap-8 lg:py-8"
+      >
+        <div className="flex items-center gap-4 sm:gap-5 lg:pr-2">
+          <aside
+            aria-label="Atajos"
+            className="hidden h-[300px] w-14 shrink-0 flex-col items-center justify-between rounded-full border border-violet-soft/25 bg-night-soft py-2 shadow-[var(--theme-card-shadow)] lg:flex"
+          >
+            <div className="flex flex-col gap-1.5">
+              {rail.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  aria-label={item.label}
+                  className={cn(
+                    "flex h-9 w-9 items-center justify-center rounded-full transition-colors",
+                    focusRing,
+                    item.href === `#${activeSection}`
+                      ? "bg-ink text-paper"
+                      : "text-cream hover:bg-violet-soft/15",
+                  )}
+                >
+                  <Icon name={item.icon} className="text-[18px]" />
+                </a>
+              ))}
+            </div>
             <a
               href="#proyectos"
               aria-label="Ver proyectos"
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-full bg-light-primary text-light-on-primary",
+                "mb-1 flex h-9 w-9 items-center justify-center rounded-full bg-ink text-paper",
                 focusRing,
               )}
             >
-              <Icon name="play_arrow" className="text-[18px]" />
+              <Icon name="folder_open" className="text-[18px]" />
             </a>
-            <span className="text-[10px] tracking-[0.14em] text-light-on-surface">REEL</span>
-          </div>
-        </aside>
+          </aside>
 
-        <div className="pointer-events-auto max-w-[34rem] rounded-2xl border border-white/60 bg-ivory/75 p-4 text-light-on-surface shadow-sm backdrop-blur-md sm:p-5 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-light-outline-variant/60 bg-white/80 px-3 py-1 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-deep-violet" />
-            <span className="font-mono text-[11px] tracking-[0.18em] text-light-on-surface-variant uppercase">
-              Desarrollo — Diseño — Tecnología
-            </span>
+          <div className="flex min-w-0 flex-col justify-center text-ivory">
+            <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-violet-soft/30 bg-night-soft px-3 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-violet-soft" />
+              <span className="font-mono text-[11px] tracking-[0.16em] text-cream uppercase">
+                Desarrollo — Diseño — Tecnología
+              </span>
+            </div>
+            <h1 className="max-w-[14ch] font-display text-[clamp(2.25rem,4.8vw,3.75rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
+              Páginas que impulsan{" "}
+              <span className="text-violet-soft">negocios.</span>
+            </h1>
+            <p className="mt-4 max-w-[38ch] font-body text-[15px] leading-relaxed text-mist md:text-[16px]">
+              Diseñamos y desarrollamos soluciones digitales que conectan marcas, personas y
+              tecnología para crear nuevas oportunidades.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-0.5",
+                  focusRing,
+                )}
+              >
+                Escribir por WhatsApp
+                <Icon name="arrow_forward" className="text-[16px]" />
+              </a>
+              <a
+                href="#proyectos"
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full border border-violet-soft/45 bg-night-soft px-5 py-3 text-sm font-medium text-ivory transition-colors hover:border-violet-soft hover:bg-violet-soft/10",
+                  focusRing,
+                )}
+              >
+                Ver proyectos
+              </a>
+            </div>
           </div>
-          <h1 className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.98] font-semibold tracking-[-0.03em]">
-            Páginas que impulsan{" "}
-            <span className="text-deep-violet">negocios.</span>
-          </h1>
-          <p className="mt-5 max-w-[42ch] font-body text-[15px] leading-relaxed text-light-on-surface-variant md:text-[17px]">
-            Diseñamos y desarrollamos soluciones digitales que conectan marcas, personas y
-            tecnología para crear nuevas oportunidades.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="#servicios"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full bg-light-primary px-5 py-3 text-sm font-medium text-light-on-primary transition-transform hover:-translate-y-0.5 hover:bg-deep-violet",
-                focusRing,
-              )}
-            >
-              Conoce nuestros servicios
-              <Icon name="arrow_forward" className="text-[16px]" />
-            </a>
-            <a
-              href="#proyectos"
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border border-light-outline-variant/70 bg-white/90 px-5 py-3 text-sm font-medium text-light-on-surface transition-colors hover:bg-soft-gray",
-                focusRing,
-              )}
-            >
-              <Icon name="play_circle" className="text-[18px]" />
-              Ver showreel
-            </a>
-          </div>
-          <a
-            href="#nosotros"
-            className="mt-6 hidden items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-light-on-surface-variant uppercase transition-colors hover:text-deep-violet lg:inline-flex"
-          >
-            <Icon name="south" className="animate-bounce text-[15px]" />
-            <span>Desliza para explorar</span>
-          </a>
         </div>
+
+        <div className="relative h-[280px] overflow-hidden rounded-[22px] border border-violet-soft/30 bg-graphite shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] sm:h-[340px] lg:h-[420px]">
+          <Experience className="h-full w-full" />
+          <ExperienceHud />
         </div>
       </div>
 
-      <div className="relative z-30 grid grid-cols-12 items-stretch gap-3 px-3 pb-4 md:px-5 md:pb-5">
-        <article className="col-span-12 flex flex-col justify-between rounded-[22px] border border-white/80 bg-white p-3 shadow-lg lg:col-span-5">
-          <div className="flex gap-3">
+      <div className="grid grid-cols-1 items-stretch gap-3 border-t border-violet-soft/15 px-3 py-3 sm:px-5 sm:py-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-4 md:px-6">
+        <article className={cn(cardShell, "flex flex-col justify-between p-4 lg:col-span-5")}>
+          <div className="flex gap-3 max-[420px]:flex-col">
             <img
               src={project.image}
               alt={project.alt}
-              className="h-28 w-36 shrink-0 rounded-2xl object-cover"
+              className="h-28 w-36 shrink-0 rounded-xl border border-violet-soft/25 object-cover object-top max-[420px]:h-40 max-[420px]:w-full"
             />
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-[10px] tracking-[0.16em] text-light-on-surface-variant uppercase">
+                <p className="text-[10px] tracking-[0.16em] text-violet-soft uppercase">
                   Proyecto destacado
                 </p>
-                <p className="text-[11px] text-light-on-surface-variant">
+                <p className="text-[11px] text-mist">
                   {current} / {total}
                 </p>
               </div>
-              <h2 className="mt-1 font-display text-2xl leading-tight text-light-on-surface">
+              <h2 className="mt-1 font-display text-[1.4rem] leading-tight text-ivory sm:text-2xl">
                 {project.title}
               </h2>
-              <p className="mt-1 line-clamp-2 text-sm leading-snug text-light-on-surface-variant">
+              <p className="mt-1 line-clamp-2 text-sm leading-snug text-mist">
                 {project.body}
               </p>
             </div>
           </div>
-          <div className="mt-3 flex items-center justify-between border-t border-light-outline-variant/50 pt-3">
+          <div className="mt-3 flex items-center justify-between border-t border-violet-soft/20 pt-3">
             <a
-              href="#proyectos"
-              className="inline-flex items-center gap-1 text-sm font-medium text-light-on-surface hover:underline"
+              href={project.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-cream hover:text-violet-soft"
             >
-              Ver proyecto
-              <Icon name="arrow_forward" className="text-[15px]" />
+              Ver sitio
+              <Icon name="open_in_new" className="text-[15px]" />
             </a>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Proyecto anterior"
-                className="flex h-8 w-8 items-center justify-center rounded-full border border-light-outline-variant/70 bg-white text-light-on-surface"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-violet-soft/30 bg-night text-ivory"
               >
                 <Icon name="chevron_left" className="text-[16px]" />
               </button>
@@ -268,7 +255,7 @@ export function StudioFrame() {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Siguiente proyecto"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-light-primary text-light-on-primary"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-deep-violet text-paper"
               >
                 <Icon name="chevron_right" className="text-[16px]" />
               </button>
@@ -276,37 +263,40 @@ export function StudioFrame() {
           </div>
         </article>
 
-        <section className="col-span-12 rounded-[22px] border border-white/80 bg-white p-4 shadow-lg lg:col-span-4">
-          <p className="text-[10px] tracking-[0.16em] text-light-on-surface-variant uppercase">
+        <section className={cn(cardShell, "p-4 lg:col-span-4")}>
+          <p className="text-[10px] tracking-[0.16em] text-violet-soft uppercase">
             Servicios
           </p>
-          <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="mt-3 grid grid-cols-1 gap-2 min-[520px]:grid-cols-3 md:grid-cols-1 xl:grid-cols-3">
             {offerings.map((item) => (
-              <div key={item.label} className="rounded-2xl bg-light-surface-container px-2.5 py-3">
-                <Icon name={item.icon} className="text-[18px] text-light-on-surface" />
-                <p className="mt-3 text-[13px] leading-snug text-light-on-surface">{item.label}</p>
+              <div
+                key={item.label}
+                className="rounded-xl border border-violet-soft/30 bg-deep-violet/10 px-2.5 py-3"
+              >
+                <Icon name={item.icon} className="text-[18px] text-violet-soft" />
+                <p className="mt-2.5 text-[12px] leading-snug text-ivory">{item.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <aside className="col-span-12 flex flex-col justify-between rounded-[22px] bg-light-primary-container p-5 text-light-on-primary-container shadow-lg lg:col-span-3">
-          <Icon name="deployed_code" className="text-subtle-silver" />
+        <aside className="flex flex-col justify-between rounded-[22px] bg-deep-violet p-5 text-paper shadow-[var(--theme-card-shadow)] md:col-span-2 lg:col-span-3">
+          <Icon name="deployed_code" className="text-paper/80" />
           <div>
-            <p className="font-display text-[1.7rem] leading-[1.05]">
+            <p className="font-display text-[1.5rem] leading-[1.05] sm:text-[1.65rem]">
               Traigamos tu próximo sitio a producción.
             </p>
-            <p className="mt-2 text-sm text-subtle-silver">
-              Cuéntanos el proyecto por WhatsApp. Respondemos en menos de 24 horas.
+            <p className="mt-2 text-sm text-paper/80">
+              Cuéntanos el proyecto por WhatsApp.
             </p>
           </div>
           <div className="mt-4 flex items-end justify-end">
             <a
-              href={WHATSAPP}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Solicitar cotización por WhatsApp"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white text-light-on-surface"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-paper text-ink"
             >
               <Icon name="arrow_outward" className="text-[18px]" />
             </a>

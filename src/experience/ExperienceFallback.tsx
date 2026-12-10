@@ -45,7 +45,7 @@ export function ExperienceFallback({ label = "Cargando escena 3D..." }: { label?
         />
       </div>
 
-      <div className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-ivory/85 px-3 py-1.5 text-[11px] font-mono text-graphite shadow-sm backdrop-blur-md">
+      <div className="absolute right-4 bottom-4 inline-flex items-center gap-2 rounded-full border border-white/60 bg-paper/90 px-3 py-1.5 text-[11px] font-mono text-ink shadow-sm backdrop-blur-md">
         <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-deep-violet" />
         <span>{label}</span>
       </div>

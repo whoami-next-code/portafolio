@@ -39,7 +39,7 @@ export function ExperienceHud() {
         <div
           role="group"
           aria-label="Modo de cámara 3D"
-          className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-white/75 bg-ivory/85 p-1 shadow-md backdrop-blur-md"
+          className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-white/75 bg-paper/90 p-1 shadow-md backdrop-blur-md"
         >
           <button
             type="button"
@@ -49,8 +49,8 @@ export function ExperienceHud() {
               "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold transition-colors",
               focusRing,
               cameraMode === "guided"
-                ? "bg-graphite text-ivory"
-                : "text-graphite hover:bg-soft-gray",
+                ? "bg-ink text-paper"
+                : "text-ink hover:bg-soft-gray",
             )}
           >
             <Icon name="videocam" className="text-[14px]" />
@@ -65,7 +65,7 @@ export function ExperienceHud() {
               focusRing,
               cameraMode === "explore"
                 ? "bg-deep-violet text-white"
-                : "text-graphite hover:bg-soft-gray",
+                : "text-ink hover:bg-soft-gray",
             )}
           >
             <Icon name="3d_rotation" className="text-[14px]" />
@@ -78,7 +78,7 @@ export function ExperienceHud() {
             type="button"
             onClick={triggerCameraReset}
             className={cn(
-              "pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/75 bg-ivory/90 px-3 py-1.5 text-[11px] font-bold text-graphite shadow-md backdrop-blur-md transition-colors hover:bg-white",
+              "pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/75 bg-paper/90 px-3 py-1.5 text-[11px] font-bold text-ink shadow-md backdrop-blur-md transition-colors hover:bg-white",
               focusRing,
             )}
           >
@@ -93,7 +93,7 @@ export function ExperienceHud() {
         {selectedAsset ? (
           <aside
             aria-live="polite"
-            className="pointer-events-auto w-full max-w-[310px] rounded-2xl border border-white/80 bg-ivory/92 p-4 text-graphite shadow-xl backdrop-blur-md"
+            className="pointer-events-auto w-full max-w-[310px] rounded-2xl border border-white/80 bg-paper/95 p-4 text-ink shadow-xl backdrop-blur-md"
           >
             <div className="flex items-start justify-between gap-2">
               <span className="font-mono text-[10px] font-medium tracking-wider text-deep-violet uppercase">
@@ -104,14 +104,14 @@ export function ExperienceHud() {
                 aria-label="Cerrar detalle del elemento"
                 onClick={() => setSelectedObjectId(null)}
                 className={cn(
-                  "inline-flex h-6 w-6 items-center justify-center rounded-full bg-soft-gray/80 text-graphite transition-colors hover:bg-soft-gray",
+                  "inline-flex h-6 w-6 items-center justify-center rounded-full bg-soft-gray/80 text-ink transition-colors hover:bg-soft-gray",
                   focusRing,
                 )}
               >
                 <Icon name="close" className="text-[14px]" />
               </button>
             </div>
-            <h3 className="mt-1 font-display text-[1.15rem] leading-snug font-semibold text-graphite">
+            <h3 className="mt-1 font-display text-[1.15rem] leading-snug font-semibold text-ink">
               {selectedAsset.label}
             </h3>
             <p className="mt-1.5 font-body text-[13px] leading-relaxed text-light-on-surface-variant">
@@ -135,7 +135,7 @@ export function ExperienceHud() {
             </div>
           </aside>
         ) : (
-          <div className="hidden items-center gap-2 rounded-full border border-white/70 bg-ivory/80 px-3 py-1.5 text-[11px] font-mono text-graphite shadow-sm backdrop-blur-md sm:inline-flex">
+          <div className="hidden items-center gap-2 rounded-full border border-white/70 bg-paper/90 px-3 py-1.5 text-[11px] font-mono text-ink shadow-sm backdrop-blur-md sm:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-deep-violet" />
             <span>
               {cameraMode === "explore"

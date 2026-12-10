@@ -8,7 +8,7 @@ export function Logo({ size = 28 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="2" y="2" width="24" height="24" rx="7" fill="#1F1E24" />
+      <rect x="2.5" y="2.5" width="23" height="23" rx="7" fill="#1F1E24" stroke="#E7DCCB" strokeWidth="1" />
       <path
         d="M8.5 10.5L11.5 18L14 12.5L16.5 18L19.5 10.5"
         stroke="#FFF8F1"
