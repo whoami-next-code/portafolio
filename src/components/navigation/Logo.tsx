@@ -3,20 +3,23 @@ export function Logo({ size = 28 }: { size?: number }) {
     <svg
       width={size}
       height={size}
-      viewBox="0 0 28 28"
+      viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
       className="shrink-0"
     >
-      <rect x="2.5" y="2.5" width="23" height="23" rx="7" fill="#1F1E24" stroke="#E7DCCB" strokeWidth="1" />
-      <path
-        d="M8.5 10.5L11.5 18L14 12.5L16.5 18L19.5 10.5"
-        stroke="#FFF8F1"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <circle
+        cx="32"
+        cy="32"
+        r="30"
+        className="fill-ink stroke-cream"
+        strokeWidth="2"
       />
-      <circle cx="21" cy="7" r="2" fill="#346EF6" />
+      <path
+        d="M18 22.5L25.2 42h4.1L32 30.8 34.7 42h4.1L46 22.5h-4.2l-4.9 14.6L32.6 22.5h-1.2L27.1 37.1 22.2 22.5H18z"
+        className="fill-paper"
+      />
+      <circle cx="46.5" cy="18.5" r="4" className="fill-deep-violet" />
     </svg>
   );
 }
