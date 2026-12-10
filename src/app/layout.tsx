@@ -5,7 +5,8 @@ import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
-const bingVerification = process.env.BING_SITE_VERIFICATION;
+const bingVerification =
+  process.env.BING_SITE_VERIFICATION ?? "A5DB60205A57504C6BD34E311DC03C22";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -54,7 +55,9 @@ export const metadata: Metadata = {
   },
   verification: {
     ...(googleVerification ? { google: googleVerification } : {}),
-    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+    other: {
+      "msvalidate.01": bingVerification,
+    },
   },
   icons: {
     icon: [{ url: "/images/brand/whoami-mark.svg", type: "image/svg+xml" }],
