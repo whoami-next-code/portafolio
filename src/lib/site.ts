@@ -12,6 +12,7 @@ export const siteConfig = {
     "https://www.facebook.com/people/whoamiStudio/61595534092283/",
   // Prefer raster for social crawlers; SVG cover kept as brand asset.
   ogImage: "/images/studio/fondo.jpeg",
+  gtmId: "GTM-TZCXS4V8",
   areaServed: "Perú",
   serviceType: [
     "Creación de páginas web",
