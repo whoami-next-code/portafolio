@@ -1,5 +1,41 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --theme-night: #d4c7b4;
+  --theme-night-raised: #f7f3ec;
+  --theme-night-soft: #ffffff;
+  --theme-ivory: #1c1b22;
+  --theme-cream: #45434c;
+  --theme-mist: #5f5d66;
+  --theme-violet-soft: #5541a5;
+  --theme-paper: #f7f3ec;
+  --theme-ink: #1c1b22;
+  --theme-panel-shadow: 0 28px 64px -30px rgba(28, 27, 34, 0.22);
+  --theme-card-shadow: 0 12px 32px -18px rgba(28, 27, 34, 0.16);
+  --theme-backdrop-opacity: 0.22;
+}
+
+.dark {
+  color-scheme: dark;
+  --theme-night: #141218;
+  --theme-night-raised: #1c191f;
+  --theme-night-soft: #26222c;
+  --theme-ivory: #f4f0e9;
+  --theme-cream: #e7dccb;
+  --theme-mist: #b7b0a6;
+  --theme-violet-soft: #d4c6ff;
+  --theme-paper: #f4f0e9;
+  --theme-ink: #202027;
+  --theme-panel-shadow:
+    0 0 80px -24px rgba(85, 65, 165, 0.45),
+    0 28px 70px -28px rgba(0, 0, 0, 0.65);
+  --theme-card-shadow: 0 0 40px -18px rgba(85, 65, 165, 0.45);
+  --theme-backdrop-opacity: 0.16;
+}
+
 @theme {
   --font-display: "Gelasio", "Times New Roman", serif;
   --font-headline: "Gelasio", "Times New Roman", serif;
@@ -7,12 +43,20 @@
   --font-body: "Lato", system-ui, sans-serif;
   --font-label: "Lato", system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, monospace;
-  /* Core Art Direction Palette */
+  /* Theme-aware surfaces and text */
+  --color-night: var(--theme-night);
+  --color-night-raised: var(--theme-night-raised);
+  --color-night-soft: var(--theme-night-soft);
   --color-warm-beige: #d8ccba;
-  --color-ivory: #f4f0e9;
+  --color-ivory: var(--theme-ivory);
+  --color-cream: var(--theme-cream);
   --color-graphite: #202027;
   --color-deep-violet: #5541a5;
+  --color-violet-soft: var(--theme-violet-soft);
+  --color-mist: var(--theme-mist);
   --color-soft-gray: #e8e5e0;
+  --color-paper: var(--theme-paper);
+  --color-ink: var(--theme-ink);
 
   /* Semantic & Legacy Token Mapping */
   --color-warm-sand: #d8ccba;
@@ -170,6 +214,10 @@
   .animate-float-gentle {
     animation: none;
   }
+}
+
+.page-backdrop-image {
+  opacity: var(--theme-backdrop-opacity);
 }
 
 .material-symbols-outlined {

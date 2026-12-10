@@ -293,7 +293,7 @@ export function StudioShowcaseBand() {
     <section
       ref={sectionRef}
       aria-label="Arquitectura tecnológica en capas"
-      className="relative overflow-hidden rounded-[28px] border border-white/75 bg-warm-beige shadow-[0_24px_64px_-12px_rgba(32,32,39,0.14)]"
+      className="relative overflow-hidden rounded-[28px] border border-cream/40 bg-warm-beige shadow-[0_28px_70px_-28px_rgba(0,0,0,0.65)]"
     >
       <div className="relative min-h-[420px] sm:min-h-[470px] lg:min-h-[520px]">
         {/* Animated architectural studio environment (recurso.jpeg) */}
@@ -311,7 +311,7 @@ export function StudioShowcaseBand() {
             data-stage-light-sweep
             className="absolute -inset-y-12 w-[55%] rotate-12 bg-gradient-to-r from-transparent via-white/30 to-transparent blur-2xl"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-ivory/92 via-ivory/55 to-transparent lg:via-ivory/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/55 to-transparent lg:via-night/35 dark:from-night/88 dark:via-night/55 dark:to-night/10 dark:lg:via-night/30" />
         </div>
 
         {/* Overlapping 3D-rendered elements from elementos.png */}
@@ -348,14 +348,14 @@ export function StudioShowcaseBand() {
 
         {/* Editorial Anchor & Layer Selector */}
         <div className="relative z-40 flex h-full min-h-[420px] flex-col justify-between p-6 sm:min-h-[470px] md:p-10 lg:min-h-[520px] lg:max-w-[33rem]">
-          <div className="flex flex-col gap-3 rounded-2xl border border-white/75 bg-ivory/82 p-5 shadow-md backdrop-blur-md">
-            <span className="font-mono text-mono-md font-medium tracking-wider text-deep-violet uppercase">
+          <div className="flex flex-col gap-3 rounded-2xl border border-violet-soft/30 bg-night-raised/80 p-5 shadow-[0_0_40px_-16px_rgba(85,65,165,0.55)] backdrop-blur-md">
+            <span className="font-mono text-mono-md font-medium tracking-wider text-violet-soft uppercase">
               Ecosistema Modular
             </span>
-            <h2 className="text-balance font-headline text-headline-lg-mobile font-medium text-graphite md:text-headline-lg">
+            <h2 className="text-balance font-headline text-headline-lg-mobile font-medium text-ivory md:text-headline-lg">
               Hardware, software e IA trabajando en un mismo plano.
             </h2>
-            <p className="text-pretty font-body text-body-md text-light-on-surface-variant">
+            <p className="text-pretty font-body text-body-md text-mist">
               Cada proyecto articula diseño editorial, sistemas empresariales, comercio
               digital y flujos automatizados como piezas independientes y conectadas.
             </p>
@@ -374,8 +374,8 @@ export function StudioShowcaseBand() {
                     "rounded-full border px-3.5 py-1.5 font-label text-label-md font-bold backdrop-blur-md transition-all",
                     focusRing,
                     active
-                      ? "border-graphite bg-graphite text-ivory shadow-sm"
-                      : "border-white/75 bg-ivory/85 text-graphite hover:bg-white",
+                      ? "border-deep-violet bg-deep-violet text-ivory shadow-[0_0_20px_-6px_rgba(85,65,165,0.9)]"
+                      : "border-cream/30 bg-night/70 text-cream hover:border-violet-soft",
                   )}
                 >
                   {tab.label}

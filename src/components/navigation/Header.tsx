@@ -3,12 +3,14 @@
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/navigation/Logo";
-import { navLinks } from "@/lib/content";
+import { navLinks, whatsappHref } from "@/lib/content";
+import { useExperienceStore } from "@/experience/store";
 import { btnPrimary, focusRing } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const activeSection = useExperienceStore((state) => state.activeSection);
 
   return (
     <header className="sticky top-4 z-50 mx-auto w-full max-w-[1360px] md:top-6">
@@ -36,7 +38,7 @@ export function Header() {
               href={link.href}
               className={cn(
                 "font-label text-label-lg font-bold transition-colors duration-state-change",
-                link.active
+                link.href === `#${activeSection}`
                   ? "text-light-on-surface hover:text-light-secondary"
                   : "text-light-on-surface-variant hover:text-light-on-surface",
               )}
@@ -47,9 +49,14 @@ export function Header() {
         </div>
 
         <div className="flex items-center gap-2">
-          <a href="#contacto" className={cn(btnPrimary, "max-sm:!hidden shadow-none")}>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(btnPrimary, "max-sm:!hidden shadow-none")}
+          >
             <span className="font-label text-label-lg font-bold">
-              Hablemos de tu proyecto
+              Escribir por WhatsApp
             </span>
           </a>
           <button
@@ -78,19 +85,23 @@ export function Header() {
               onClick={() => setOpen(false)}
               className={cn(
                 "py-1 font-title text-title-md font-bold",
-                link.active ? "text-light-on-surface" : "text-light-on-surface-variant",
+                link.href === `#${activeSection}`
+                  ? "text-light-on-surface"
+                  : "text-light-on-surface-variant",
               )}
             >
               {link.label}
             </a>
           ))}
           <a
-            href="#contacto"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={() => setOpen(false)}
             className={cn(btnPrimary, "mt-2 shadow-none")}
           >
             <span className="font-label text-label-lg font-bold">
-              Hablemos de tu proyecto
+              Escribir por WhatsApp
             </span>
           </a>
         </div>

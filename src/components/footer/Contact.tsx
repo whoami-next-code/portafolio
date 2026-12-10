@@ -1,5 +1,6 @@
 import { Icon } from "@/components/Icon";
-import { btnGhost, btnPrimary, eyebrowMono, glassPanel } from "@/lib/styles";
+import { facebookHref, whatsappHref } from "@/lib/content";
+import { eyebrowMono, focusRing, glassPanel } from "@/lib/styles";
 import { cn } from "@/lib/utils";
 
 export function Contact() {
@@ -8,32 +9,48 @@ export function Contact() {
       id="contacto"
       className={cn(
         glassPanel,
-        "relative flex flex-col items-center gap-6 overflow-hidden bg-ivory/92 p-8 text-center md:p-16",
+        "relative flex flex-col items-center gap-6 overflow-hidden p-6 text-center sm:p-8 md:p-16",
       )}
     >
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(85,65,165,0.12),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(85,65,165,0.38),transparent_62%)]"
         aria-hidden="true"
       />
 
       <span className={cn(eyebrowMono, "relative z-10")}>Siguiente Paso</span>
-      <h2 className="relative z-10 max-w-3xl text-balance font-display text-display-md-mobile font-semibold text-graphite md:text-display-md">
+      <h2 className="relative z-10 max-w-3xl text-balance font-display text-display-md-mobile font-semibold text-ivory md:text-display-md">
         Construyamos la próxima etapa digital de tu empresa.
       </h2>
-      <p className="relative z-10 max-w-prose text-pretty font-body text-body-lg text-light-on-surface-variant">
+      <p className="relative z-10 max-w-prose text-pretty font-body text-body-lg text-mist">
         Cuéntanos sobre tu producto, sistema empresarial o plataforma web y
         definamos juntos la arquitectura adecuada.
       </p>
-      <div className="relative z-10 flex flex-wrap items-center justify-center gap-4 pt-2">
-        <a href="mailto:hola@whoami.studio" className={btnPrimary}>
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            "inline-flex w-full items-center justify-center gap-2 rounded-full bg-deep-violet px-6 py-3 text-paper shadow-[0_16px_40px_-16px_rgba(85,65,165,0.9)] transition-all duration-state-change hover:-translate-y-0.5 hover:bg-violet-soft hover:text-ink sm:w-auto",
+            focusRing,
+          )}
+        >
           <span className="font-label text-label-lg font-bold">
-            Hablemos de tu proyecto
+            Escribir por WhatsApp
           </span>
           <Icon name="arrow_forward" className="text-[18px]" />
         </a>
-        <a href="https://wa.me/0000000000" className={btnGhost}>
-          <Icon name="calendar_today" className="text-title-md text-deep-violet" />
-          <span className="font-label text-label-lg font-bold">Agendar reunión</span>
+        <a
+          href={facebookHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            "inline-flex w-full items-center justify-center gap-2 rounded-full border border-violet-soft/40 bg-night-soft px-6 py-3 text-ivory transition-all duration-state-change hover:-translate-y-0.5 hover:border-violet-soft hover:bg-violet-soft/15 sm:w-auto",
+            focusRing,
+          )}
+        >
+          <Icon name="public" className="text-[18px]" />
+          <span className="font-label text-label-lg font-bold">Facebook</span>
         </a>
       </div>
     </section>
