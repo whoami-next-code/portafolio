@@ -46,8 +46,12 @@ export async function POST(request: Request) {
     );
   }
 
+  // El último salto lo añade el proxy de confianza; los anteriores los controla el cliente.
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",");
   const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+    request.headers.get("x-real-ip")?.trim() ||
+    forwarded?.[forwarded.length - 1]?.trim() ||
+    "unknown";
   if (!acquire(ip)) {
     return Response.json(
       { error: "Demasiadas solicitudes, inténtalo en un minuto." },
