@@ -6,7 +6,7 @@ export const siteConfig = {
     "Creamos páginas web profesionales, tiendas online y sistemas empresariales a medida. Desarrollo web en Perú con atención en Huancayo.",
   locale: "es_PE",
   email: undefined as string | undefined,
-  whatsapp: "51931005970",
+  whatsapp: "51905458243",
   facebook:
     "https://www.facebook.com/people/whoamiStudio/61595534092283/",
   // Prefer raster for social crawlers; SVG cover kept as brand asset.

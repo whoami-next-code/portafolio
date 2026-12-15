@@ -1,12 +1,12 @@
 export const whatsappHref =
-  "https://wa.me/51931005970?text=" +
+  "https://wa.me/51905458243?text=" +
   encodeURIComponent(
     "Hola WhoAmI, quiero cotizar una página web / sistema digital para mi negocio.",
   );
 
 export function whatsappForService(service: string) {
   return (
-    "https://wa.me/51931005970?text=" +
+    "https://wa.me/51905458243?text=" +
     encodeURIComponent(
       `Hola WhoAmI, me interesa ${service}. Quiero una propuesta para mi negocio.`,
     )
