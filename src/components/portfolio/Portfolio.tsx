@@ -67,6 +67,7 @@ export function Portfolio() {
   const compact = projects.find((project) => project.variant === "compact");
   const system = projects.find((project) => project.variant === "system");
   const feature = projects.find((project) => project.variant === "feature");
+  const extras = projects.filter((project) => project.variant === "showcase");
 
   const activeProject =
     selectedIndex !== null ? (projects[selectedIndex] ?? null) : null;
@@ -111,7 +112,7 @@ export function Portfolio() {
           </h2>
         </div>
         <p className="max-w-md text-pretty font-body text-body-md text-mist">
-          Cinco productos desplegados. Cada tarjeta abre el detalle y el enlace
+          Seis productos desplegados. Cada tarjeta abre el detalle y el enlace
           al sitio o panel en vivo.
         </p>
       </div>
@@ -331,6 +332,57 @@ export function Portfolio() {
           </div>
         </button>
       ) : null}
+
+      {extras.map((project) => (
+        <button
+          key={project.id}
+          type="button"
+          onClick={() => openProjectById(project.id)}
+          className={cn(
+            card,
+            "grid grid-cols-1 items-center gap-8 p-6 md:p-8 lg:grid-cols-12",
+            focusRing,
+          )}
+        >
+          <div className="lg:col-span-7">
+            <ProjectFrame
+              src={project.image}
+              alt={project.alt}
+              aspectClass="aspect-[16/10]"
+            />
+          </div>
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5">
+            <div className="flex flex-col gap-3">
+              <Eyebrow tone={project.tone}>{project.eyebrow}</Eyebrow>
+              <h3 className="font-headline text-headline-lg-mobile font-medium text-ivory md:text-headline-lg">
+                {project.title}
+              </h3>
+              <p className="text-pretty font-body text-body-lg text-mist">
+                {project.body}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {project.scope.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-violet-soft/30 bg-deep-violet/20 px-3 py-1 font-label text-label-sm font-bold text-violet-soft"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div className="flex items-center justify-between border-t border-violet-soft/20 pt-4">
+              <span className="font-label text-label-lg font-bold text-ivory">
+                {project.cta}
+              </span>
+              <Icon
+                name="north_east"
+                className="text-title-lg text-mist transition-colors duration-state-change group-hover:text-deep-violet"
+              />
+            </div>
+          </div>
+        </button>
+      ))}
 
       {activeProject ? (
         <div

@@ -204,6 +204,23 @@ export const projects = [
       "Contenido técnico aplicado",
     ],
   },
+  {
+    id: "constructer",
+    variant: "showcase",
+    eyebrow: "SITIO DE ARQUITECTURA E INTERIORES",
+    title: "Constructer",
+    body: "Sitio editorial para un estudio de arquitectura e interiores: hero visual, servicios, portafolio, proyecto destacado, proceso, testimonios y solicitud de consulta.",
+    cta: "Ver sitio",
+    href: "https://construrtor.amplify.app/",
+    image: "/images/projects/constructer.png",
+    alt: "Portada de Constructer con arquitectura contemporánea y diseño de interiores",
+    tone: "blue",
+    scope: [
+      "Landing editorial responsive",
+      "Portafolio y proyecto destacado",
+      "Formulario de consulta",
+    ],
+  },
 ] as const;
 
 export const capabilities = [

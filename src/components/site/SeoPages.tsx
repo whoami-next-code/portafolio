@@ -143,8 +143,8 @@ export function ProjectsIndex() {
           Proyectos de desarrollo web y sistemas en producción
         </h1>
         <p className="mt-4 font-body text-body-lg text-cream">
-          Casos publicados por WhoAmI: sitios corporativos, tiendas y un sistema operativo
-          de campo. Cada enlace abre el proyecto real.
+          Casos publicados por WhoAmI: sitios corporativos, estudios de arquitectura,
+          tiendas y un sistema operativo de campo. Cada enlace abre el proyecto real.
         </p>
       </header>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
