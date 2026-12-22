@@ -57,6 +57,8 @@ export const metadata: Metadata = {
     ...(googleVerification ? { google: googleVerification } : {}),
     other: {
       "msvalidate.01": bingVerification,
+      "business-profile-verification":
+        "OO7nkCS4k18sSE4k_XoJT-sJDtiYNR7s_s4olrZN9QE",
     },
   },
   icons: {
