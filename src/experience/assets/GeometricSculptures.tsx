@@ -57,7 +57,7 @@ export function GeometricSculptures() {
 
   useFrame(({ clock }) => {
     if (reducedMotion) return;
-    const t = clock.getElapsedTime();
+    const t = clock.elapsedTime;
 
     if (floatCubeRef.current) {
       floatCubeRef.current.position.y = 2.18 + Math.sin(t * 0.9) * 0.05;

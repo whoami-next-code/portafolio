@@ -104,7 +104,7 @@ export function ExperienceCanvas({ className }: ExperienceCanvasProps) {
             ? "!h-full !w-full touch-none"
             : "!h-full !w-full touch-pan-y"
         }
-        shadows={qualityTier !== "low"}
+        shadows={qualityTier === "low" ? false : "percentage"}
         dpr={[...dpr]}
         camera={{
           position: mobile ? [4.2, 2.7, 6.4] : [...experienceCamera.position],

@@ -39,7 +39,7 @@ function GlassWindow({
   useFrame(({ clock }) => {
     const group = groupRef.current;
     if (!group || reducedMotion) return;
-    const t = clock.getElapsedTime();
+    const t = clock.elapsedTime;
     group.position.y = position[1] + Math.sin(t * 0.85 + phase) * amplitude;
     group.rotation.x = rotation[0] + Math.cos(t * 0.6 + phase) * 0.015;
   });
